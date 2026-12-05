@@ -71,7 +71,7 @@ Deno.serve(async (req) => {
       y -= 18;
     };
 
-    drawTitle("CareCentral · Reporte de lecturas BLE validadas");
+    drawTitle("MILI · Reporte de lecturas BLE validadas");
     drawLine(`Paciente: ${profile?.full_name ?? patient_id}`);
     if (profile?.email) drawLine(`Correo: ${profile.email}`);
     drawLine(`Generado: ${new Date().toLocaleString("es-MX")}`);

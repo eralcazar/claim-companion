@@ -44,7 +44,7 @@ const ESTADO_LABEL: Record<string, { label: string; color: string }> = {
 
 export default function PerfilPublico() {
   useEffect(() => {
-    document.title = "Mi perfil público | CareCentral";
+    document.title = "Mi perfil público | MILI";
   }, []);
 
   const { data: profile, isLoading } = useMyProfessionalProfile();
@@ -80,7 +80,7 @@ function CreateProfileCard({
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">
-            Aparecerás en el buscador de especialistas de CareCentral una vez publicado por un administrador.
+            Aparecerás en el buscador de especialistas de MILI una vez publicado por un administrador.
           </p>
           <div className="space-y-2">
             <Label>Nombre a mostrar</Label>

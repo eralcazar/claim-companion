@@ -53,7 +53,7 @@ function buildDemoXML(inv: any, cfg: any, uuid: string, fecha: string, sello: st
 function buildDemoPDFText(inv: any, cfg: any, uuid: string, fecha: string, modo: string): Uint8Array {
   // PDF ultra-minimalista tipo "recibo" (formato PDF válido)
   const lines = [
-    `CareCentral - Comprobante Fiscal Digital`,
+    `MILI - Comprobante Fiscal Digital`,
     modo === 'simulado' ? '*** MODO SIMULADO - NO VALIDO PARA SAT ***' : (modo === 'sandbox' ? '*** MODO PRUEBAS (SANDBOX) ***' : ''),
     ``,
     `Emisor: ${cfg.razon_social}  RFC: ${cfg.rfc}`,

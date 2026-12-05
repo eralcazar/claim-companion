@@ -104,6 +104,11 @@ import Conocimiento from "@/pages/Conocimiento";
 import KnowledgeBase from "@/pages/admin/KnowledgeBase";
 import UmbralesMonitor from "@/pages/UmbralesMonitor";
 import RecipeImportRuns from "@/pages/admin/RecipeImportRuns";
+import MiliHoy from "@/pages/mili/MiliHoy";
+import MiliChat from "@/pages/mili/MiliChat";
+import MiliPendientes from "@/pages/mili/MiliPendientes";
+import MiliRol from "@/pages/mili/MiliRol";
+import MiliMemoria from "@/pages/mili/MiliMemoria";
 import { ActiveLocationProvider } from "@/contexts/ActiveLocationContext";
 
 const queryClient = new QueryClient();
@@ -194,6 +199,11 @@ const App = () => (
               <Route path="/temperatura" element={<Temperatura />} />
               <Route path="/glucosa" element={<Glucosa />} />
               <Route path="/expediente" element={<ExpedienteDigital />} />
+              <Route path="/mili/hoy" element={<MiliHoy />} />
+              <Route path="/mili/chat" element={<MiliChat />} />
+              <Route path="/mili/pendientes" element={<MiliPendientes />} />
+              <Route path="/mili/rol" element={<MiliRol />} />
+              <Route path="/mili/memoria" element={<MiliMemoria />} />
               <Route path="/kari" element={<Kari />} />
               <Route path="/kari/tokens" element={<KariTokens />} />
               <Route path="/admin/kari-uso" element={<KariUsageAdmin />} />

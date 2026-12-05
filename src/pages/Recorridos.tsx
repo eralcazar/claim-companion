@@ -48,7 +48,7 @@ export default function Recorridos() {
   const [perm, setPerm] = useState<GeoPermissionState>("prompt");
 
   useEffect(() => {
-    document.title = "Recorridos GPS · CareCentral";
+    document.title = "Recorridos GPS · MILI";
     checkGeoPermission().then(setPerm);
   }, []);
 

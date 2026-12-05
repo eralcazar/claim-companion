@@ -79,7 +79,7 @@ export function DeviceFieldsMap({ readings }: { readings: CompatibleReading[] })
         <p className="text-sm font-medium">Métricas importadas y campos guardados</p>
       </div>
       <p className="text-xs text-muted-foreground">
-        Estos son los campos exactos que CareCentral persiste en tu expediente por cada lectura de este dispositivo.
+        Estos son los campos exactos que MILI persiste en tu expediente por cada lectura de este dispositivo.
       </p>
       <ul className="space-y-3">
         {specs.map(({ reading, spec }) => (

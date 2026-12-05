@@ -193,7 +193,7 @@ export function DirectBleChecker() {
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-base">
-            Servicios GATT que CareCentral sabe interpretar
+            Servicios GATT que MILI sabe interpretar
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
@@ -226,7 +226,7 @@ export function DirectBleChecker() {
         </CardHeader>
         <CardContent className="space-y-3">
           <p className="text-sm text-muted-foreground">
-            El navegador abrirá el selector nativo de Bluetooth y reportaremos si CareCentral puede
+            El navegador abrirá el selector nativo de Bluetooth y reportaremos si MILI puede
             leerlo directamente.
           </p>
           <Button onClick={runScan} disabled={!available || scanning} className="w-full">
@@ -249,7 +249,7 @@ export function DirectBleChecker() {
               {scan.matches.length > 0 ? (
                 <div className="space-y-1">
                   <Badge className="bg-emerald-500/15 text-emerald-700 border-emerald-500/30 gap-1" variant="outline">
-                    <CheckCircle2 className="h-3 w-3" /> Compatible con CareCentral
+                    <CheckCircle2 className="h-3 w-3" /> Compatible con MILI
                   </Badge>
                   {scan.matches.map((uuid) => {
                     const p = PARSERS[uuid] as any;

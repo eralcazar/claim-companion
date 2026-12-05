@@ -20,13 +20,13 @@ import { useKariBalance } from "@/hooks/useKariTokens";
 import { Badge } from "@/components/ui/badge";
 import { CareCentralLogo } from "@/components/brand/CareCentralLogo";
 
-type Item = { title: string; url: string; icon: typeof Home; feature: FeatureKey };
+export type NavItem = { title: string; url: string; icon: typeof Home; feature: FeatureKey };
 
-const mainItems: Item[] = [
+const mainItems: NavItem[] = [
   { title: "Panel de Paciente", url: "/dashboard", icon: Home, feature: "inicio" },
 ];
 
-const saludItems: Item[] = [
+const saludItems: NavItem[] = [
   { title: "Expediente Digital", url: "/expediente", icon: FolderOpen, feature: "expediente_digital" },
   { title: "Historial de salud", url: "/historial-salud", icon: Activity, feature: "perfil" },
   { title: "Presión arterial", url: "/presion", icon: Activity, feature: "presion_arterial" },
@@ -43,35 +43,36 @@ const saludItems: Item[] = [
   { title: "Ejercicios", url: "/ejercicios", icon: Dumbbell, feature: "perfil" },
 ];
 
-const atencionItems: Item[] = [
+const atencionItems: NavItem[] = [
   { title: "Agenda", url: "/agenda", icon: Calendar, feature: "agenda" },
   { title: "Médico a domicilio", url: "/domicilio", icon: Home, feature: "domicilio" },
   { title: "Procedimientos", url: "/procedimientos", icon: Repeat2, feature: "procedimientos" },
   { title: "Odontograma", url: "/odontograma", icon: Smile, feature: "odontograma" },
 ];
 
-const segurosItems: Item[] = [
+const segurosItems: NavItem[] = [
   { title: "Solicitudes", url: "/reclamos", icon: FileText, feature: "reclamos" },
   { title: "Pólizas", url: "/polizas", icon: Shield, feature: "polizas" },
   { title: "Formatos", url: "/formatos", icon: Download, feature: "formatos" },
 ];
 
-const dispositivosItems: Item[] = [
+const dispositivosItems: NavItem[] = [
   { title: "Dispositivos BLE", url: "/dispositivos", icon: Bluetooth, feature: "perfil" },
   { title: "Compatibilidad tensiómetros", url: "/tensiometros-compatibilidad", icon: Activity, feature: "perfil" },
 ];
 
-const cuentaItems: Item[] = [
+const cuentaItems: NavItem[] = [
   { title: "Perfil", url: "/perfil", icon: User, feature: "perfil" },
   { title: "Mis datos y IA", url: "/mis-datos-ia", icon: Shield, feature: "perfil" },
+  { title: "Lo que MILI recuerda", url: "/mili/memoria", icon: Sparkles, feature: "perfil" },
   { title: "Soporte", url: "/soporte", icon: FileText, feature: "perfil" },
 ];
 
-const brokerItems: Item[] = [
+const brokerItems: NavItem[] = [
   { title: "Panel Broker", url: "/broker", icon: Users, feature: "broker_panel" },
 ];
 
-const doctorItems: Item[] = [
+const doctorItems: NavItem[] = [
   { title: "Panel Médico", url: "/medico", icon: Stethoscope, feature: "doctor_panel" },
   { title: "Consultorio digital", url: "/consultorio", icon: Stethoscope, feature: "consultorio" },
   { title: "Mis consultorios", url: "/consultorios", icon: Store, feature: "doctor_profile" },
@@ -80,20 +81,20 @@ const doctorItems: Item[] = [
   { title: "Mi Perfil Médico", url: "/medico/perfil", icon: BadgeCheck, feature: "doctor_profile" },
 ];
 
-const nurseItems: Item[] = [
+const nurseItems: NavItem[] = [
   { title: "Panel Enfermería", url: "/enfermeria", icon: HeartPulse, feature: "nurse_panel" },
 ];
 
-const labItems: Item[] = [
+const labItems: NavItem[] = [
   { title: "Panel Laboratorio", url: "/laboratorio", icon: FlaskRound, feature: "lab_panel" },
 ];
 
-const pharmacyItems: Item[] = [
+const pharmacyItems: NavItem[] = [
   { title: "Panel Farmacia", url: "/farmacia", icon: Store, feature: "pharmacy_panel" },
   { title: "Inventario", url: "/farmacia/inventario", icon: Boxes, feature: "inventory_manager" },
 ];
 
-const adminItems: Item[] = [
+const adminItems: NavItem[] = [
   { title: "Panel Admin", url: "/admin", icon: Shield, feature: "admin_panel" },
   { title: "Gestor de Formatos", url: "/admin/gestor-archivos", icon: FolderTree, feature: "format_manager" },
   { title: "Médicos", url: "/admin/medicos", icon: BadgeCheck, feature: "admin_medicos" },
@@ -111,6 +112,31 @@ const adminItems: Item[] = [
   { title: "Auditoría MCP", url: "/admin/mcp-audit", icon: ShieldAlert, feature: "admin_panel" },
   { title: "Auditoría MexicoEs", url: "/admin/mexicoes-audit", icon: ShieldAlert, feature: "admin_panel" },
   { title: "Marketplace especialistas", url: "/admin/marketplace", icon: BadgeCheck, feature: "admin_panel" },
+];
+
+/** Catálogo de navegación reutilizado por el menú "Más" del modo MILI. */
+export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
+  { label: "Inicio", items: mainItems },
+  { label: "Salud", items: saludItems },
+  { label: "Atención", items: atencionItems },
+  { label: "Seguros", items: segurosItems },
+  { label: "Dispositivos", items: dispositivosItems },
+  { label: "Médico", items: doctorItems },
+  { label: "Enfermería", items: nurseItems },
+  { label: "Laboratorio", items: labItems },
+  { label: "Farmacia", items: pharmacyItems },
+  { label: "Broker", items: brokerItems },
+  { label: "Administración", items: adminItems },
+  {
+    label: "Cuenta",
+    items: [
+      ...cuentaItems,
+      { title: "Tokens de MILI", url: "/kari/tokens", icon: Sparkles, feature: "perfil" },
+      { title: "Paquetes", url: "/planes", icon: Layers, feature: "perfil" },
+      { title: "Mi suscripción", url: "/suscripcion", icon: CreditCard, feature: "perfil" },
+      { title: "Avisos", url: "/perfil/notificaciones", icon: Bell, feature: "perfil" },
+    ],
+  },
 ];
 
 export function AppSidebar() {
@@ -165,7 +191,7 @@ export function AppSidebar() {
           {!collapsed && (
             <div className="flex flex-col leading-tight min-w-0">
               <span className="font-heading font-bold text-sidebar-foreground text-base truncate">
-                CareCentral
+                MILI
               </span>
               <span className="text-[10px] text-sidebar-foreground/60 truncate">
                 Tu salud conectada

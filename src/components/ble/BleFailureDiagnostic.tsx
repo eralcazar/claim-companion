@@ -19,7 +19,7 @@ const DIAGNOSES: Record<string, Diagnosis> = {
     title: "Bluetooth no disponible",
     cause: "El navegador o sistema no expone la API de Bluetooth.",
     fixes: [
-      "Usá Chrome o Edge en Android o desktop. En iPhone, usá la app nativa de CareCentral.",
+      "Usá Chrome o Edge en Android o desktop. En iPhone, usá la app nativa de MILI.",
       "Activá el Bluetooth del sistema.",
       "En Android, otorgá permiso 'Dispositivos cercanos' al navegador.",
     ],
@@ -28,7 +28,7 @@ const DIAGNOSES: Record<string, Diagnosis> = {
     title: "Web Bluetooth no soportado",
     cause: "El navegador actual no implementa Web Bluetooth (típico de Safari/iOS).",
     fixes: [
-      "Descargá la app nativa de CareCentral para iOS/Android.",
+      "Descargá la app nativa de MILI para iOS/Android.",
       "En desktop, cambiá a Chrome o Edge.",
     ],
   },
@@ -67,7 +67,7 @@ const DIAGNOSES: Record<string, Diagnosis> = {
       "Olvidá el dispositivo desde Ajustes → Bluetooth y volvé a emparejar.",
       "Actualizá el firmware desde la app oficial del fabricante.",
       "Reiniciá el dispositivo (mantené el botón 10 segundos).",
-      "Cerrá completamente la app del fabricante antes de probar en CareCentral.",
+      "Cerrá completamente la app del fabricante antes de probar en MILI.",
       "Cambiá las pilas si es un tensiómetro que las use.",
     ],
   },

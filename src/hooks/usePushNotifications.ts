@@ -45,7 +45,7 @@ export function usePushNotifications() {
       if (ok !== true) { shown.add(n.id); return; }
       shown.add(n.id);
       try {
-        new Notification(n.title ?? "CareCentral", {
+        new Notification(n.title ?? "MILI", {
           body: n.body ?? "",
           icon: "/favicon.ico",
           tag: n.event_key ?? n.id,

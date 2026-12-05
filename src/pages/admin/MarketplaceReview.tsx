@@ -19,7 +19,7 @@ const TABS = [
 
 export default function MarketplaceReview() {
   useEffect(() => {
-    document.title = "Revisión de perfiles | CareCentral";
+    document.title = "Revisión de perfiles | MILI";
   }, []);
 
   const [tab, setTab] = useState("pendiente");

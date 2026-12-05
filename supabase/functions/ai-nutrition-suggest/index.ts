@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
       refBlock = buildRagContext(matches);
     }
 
-    const system = `Eres un nutriólogo clínico de CareCentral. Responde en español (México), tono profesional y claro, con recomendaciones prácticas.
+    const system = `Eres un nutriólogo clínico de MILI. Responde en español (México), tono profesional y claro, con recomendaciones prácticas.
 - Considera las restricciones y alergias del paciente.
 - Si citas una fuente disponible, usa el token [[ref:<id>]] al final de la oración.
 - No prescribas medicamentos ni interpretes laboratorios en profundidad.

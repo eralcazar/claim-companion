@@ -95,8 +95,8 @@ export default function Reservar() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>{`Reservar cita · ${nombreCompleto} · CareCentral`}</title>
-        <meta name="description" content={`Reserva una cita con ${nombreCompleto} en CareCentral.`} />
+        <title>{`Reservar cita · ${nombreCompleto} · MILI`}</title>
+        <meta name="description" content={`Reserva una cita con ${nombreCompleto} en MILI.`} />
       </Helmet>
 
       <header className="sticky top-0 z-40 border-b border-border/40 bg-background/80 backdrop-blur-xl">
@@ -241,7 +241,7 @@ export default function Reservar() {
                   </Button>
                   {!user && (
                     <p className="text-center text-xs text-muted-foreground">
-                      Necesitas una cuenta CareCentral gratuita para reservar.
+                      Necesitas una cuenta MILI gratuita para reservar.
                     </p>
                   )}
                 </CardContent>

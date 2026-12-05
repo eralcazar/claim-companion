@@ -22,6 +22,20 @@
       "when": 1796462637620,
       "tag": "0002_scope_reads_aseguradoras_coverage_especialidades",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796466020347,
+      "tag": "0003_mili_mode_audit_memory",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796466483618,
+      "tag": "0004_mili_related_patient_names",
+      "breakpoints": true
     }
   ]
 }

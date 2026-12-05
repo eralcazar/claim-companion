@@ -51,7 +51,7 @@ export default function NotificationPreferencesPage() {
               <PrefRow label="Lecturas validadas" description="Cuando el médico valida una lectura BLE pendiente." checked={prefs.pending_validated} onChange={(v) => set("pending_validated", v)} />
               <PrefRow label="Alertas clínicas" description="Nuevas alertas médicas registradas en tu expediente." checked={prefs.clinical_alerts} onChange={(v) => set("clinical_alerts", v)} />
               <PrefRow label="Recordatorios" description="Recordatorios de citas y medicamentos." checked={prefs.reminders} onChange={(v) => set("reminders", v)} />
-              <PrefRow label="Mensajes del sistema" description="Novedades y mensajes generales de CareCentral." checked={prefs.system_messages} onChange={(v) => set("system_messages", v)} />
+              <PrefRow label="Mensajes del sistema" description="Novedades y mensajes generales de MILI." checked={prefs.system_messages} onChange={(v) => set("system_messages", v)} />
             </CardContent>
           </Card>
 

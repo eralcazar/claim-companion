@@ -13,10 +13,10 @@ const projectRef = import.meta.env.VITE_SUPABASE_PROJECT_ID ?? "project-ref-unse
 
 export default defineMcp({
   name: "carecentral-mcp",
-  title: "CareCentral MCP",
+  title: "MILI MCP",
   version: "0.1.0",
   instructions:
-    "Herramientas para CareCentral: expediente digital, recetas, farmacia (catálogo, inventario, órdenes) y estudios de laboratorio. Toda lectura respeta los permisos del usuario conectado (RLS). Empieza con `whoami` para conocer el rol y capacidades.",
+    "Herramientas para MILI: expediente digital, recetas, farmacia (catálogo, inventario, órdenes) y estudios de laboratorio. Toda lectura respeta los permisos del usuario conectado (RLS). Empieza con `whoami` para conocer el rol y capacidades.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",

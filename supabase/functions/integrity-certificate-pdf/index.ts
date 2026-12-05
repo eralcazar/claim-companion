@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
     };
 
     line("Comprobante de integridad clínica", { size: 16, bold: true });
-    line(`CareCentral · Emitido: ${new Date().toISOString()} UTC`, { size: 9 });
+    line(`MILI · Emitido: ${new Date().toISOString()} UTC`, { size: 9 });
     line(`Emitido a: ${verifier_type}${verifier_id ? " (" + verifier_id + ")" : ""}`, { size: 8 });
     if (public_share_url) line(`Token público: ${public_share_url}`, { size: 8 });
     line("Verifica en línea: usa el identificador del token en /verificar/{token}", { size: 8 });
@@ -114,7 +114,7 @@ Deno.serve(async (req) => {
     }
 
     line("Este documento acredita que los registros clínicos del paciente forman parte de una cadena SHA-256", { size: 8 });
-    line("verificable en la plataforma CareCentral. Cualquier alteración posterior romperá la cadena y podrá detectarse.", { size: 8 });
+    line("verificable en la plataforma MILI. Cualquier alteración posterior romperá la cadena y podrá detectarse.", { size: 8 });
 
     // Audit log entry
     await supabase.from("integrity_verification_log").insert({

@@ -66,7 +66,7 @@ export default function VinculacionMexicoEs() {
       return;
     }
     setToken("");
-    toast({ title: "Cuenta vinculada", description: "Tu Pasaporte MexicoEs quedó conectado con CareCentral." });
+    toast({ title: "Cuenta vinculada", description: "Tu Pasaporte MexicoEs quedó conectado con MILI." });
     loadLink();
   }
 
@@ -107,7 +107,7 @@ export default function VinculacionMexicoEs() {
           <Link2 className="h-6 w-6 text-primary" /> Pasaporte MexicoEs
         </h1>
         <p className="text-muted-foreground">
-          Conecta tu cuenta de MexicoEs con CareCentral para compartir beneficios y recibir solicitudes médicas
+          Conecta tu cuenta de MexicoEs con MILI para compartir beneficios y recibir solicitudes médicas
           creadas desde MexicoEs (incluidas escalaciones de 911).
         </p>
       </header>
@@ -160,7 +160,7 @@ export default function VinculacionMexicoEs() {
                   placeholder="Pega aquí el código generado en MexicoEs"
                 />
                 <p className="text-xs text-muted-foreground">
-                  Genera el código desde MexicoEs en “Vincular con CareCentral”. Caduca a los pocos minutos.
+                  Genera el código desde MexicoEs en “Vincular con MILI”. Caduca a los pocos minutos.
                 </p>
               </div>
               <Button onClick={handleLink} disabled={working}>

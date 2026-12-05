@@ -10,7 +10,7 @@ export default function Legal() {
   const initial = location.hash === "#privacidad" ? "privacidad" : "terminos";
 
   useEffect(() => {
-    document.title = "Términos y Privacidad · CareCentral";
+    document.title = "Términos y Privacidad · MILI";
   }, []);
 
   return (
@@ -26,7 +26,11 @@ export default function Legal() {
           Aviso legal
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Términos y condiciones de uso y aviso de privacidad de CareCentral.
+          Términos y condiciones de uso y aviso de privacidad de MILI.
+        </p>
+        <p className="mt-2 rounded-lg border bg-muted/50 px-3 py-2 text-sm text-muted-foreground">
+          Cambio de nombre (diciembre 2026): el servicio antes llamado CareCentral ahora se llama MILI.
+          El responsable, las condiciones y el tratamiento de tus datos no cambian.
         </p>
       </header>
 
@@ -48,15 +52,15 @@ export default function Legal() {
 
               <h3>1. Aceptación</h3>
               <p>
-                Al crear una cuenta o utilizar CareCentral aceptas estos términos. Si no estás de
+                Al crear una cuenta o utilizar MILI aceptas estos términos. Si no estás de
                 acuerdo, te pedimos no usar la plataforma.
               </p>
 
               <h3>2. Descripción del servicio</h3>
               <p>
-                CareCentral es una plataforma digital para la gestión de tu expediente médico
+                MILI es una plataforma digital para la gestión de tu expediente médico
                 personal, recordatorios, citas, recetas y trámites de solicitudes a aseguradoras.
-                CareCentral <strong>no presta servicios médicos</strong> ni sustituye la consulta
+                MILI <strong>no presta servicios médicos</strong> ni sustituye la consulta
                 con un profesional de la salud.
               </p>
 
@@ -83,13 +87,13 @@ export default function Legal() {
 
               <h3>6. Propiedad intelectual</h3>
               <p>
-                La marca, el software y los contenidos de CareCentral son propiedad de sus
+                La marca, el software y los contenidos de MILI son propiedad de sus
                 titulares. Los datos clínicos que cargas siguen siendo tuyos.
               </p>
 
               <h3>7. Limitación de responsabilidad</h3>
               <p>
-                CareCentral no se hace responsable por decisiones clínicas tomadas con base en la
+                MILI no se hace responsable por decisiones clínicas tomadas con base en la
                 información mostrada, ni por la disponibilidad continua del servicio.
               </p>
 
@@ -111,7 +115,7 @@ export default function Legal() {
 
               <h3>1. Responsable</h3>
               <p>
-                CareCentral es responsable del tratamiento de los datos personales que nos
+                MILI es responsable del tratamiento de los datos personales que nos
                 proporcionas al usar la plataforma.
               </p>
 
@@ -166,7 +170,7 @@ export default function Legal() {
 
               <h3>9. Proveedores de IA</h3>
               <p>
-                Por defecto, todas las funciones de inteligencia artificial de CareCentral se
+                Por defecto, todas las funciones de inteligencia artificial de MILI se
                 procesan a través de <strong>Lovable AI</strong> (proveedor interno con Google
                 Gemini) bajo acuerdos de confidencialidad.
               </p>
@@ -174,7 +178,7 @@ export default function Legal() {
                 Algunas funciones puramente educativas —como el <strong>Glosario educativo</strong>
                 y opcionalmente el <strong>Coach de actividad</strong>— pueden configurarse para
                 usar proveedores externos: <strong>ApiFreeLLM</strong> (gratuito),
-                <strong> Google Gemini</strong> (con API key propia del operador de CareCentral),
+                <strong> Google Gemini</strong> (con API key propia del operador de MILI),
                 <strong> Mistral AI</strong> (servidores en Francia/UE, con API key propia) o
                 <strong> Anthropic Claude</strong> (servidores en EE. UU., con API key propia).
                 En cualquiera de estos casos:
@@ -191,7 +195,7 @@ export default function Legal() {
                 está encendido, ningún dato tuyo sale a proveedores externos.</li>
                 <li>Cuando el operador activa Gemini, Mistral o Claude con su propia API key (BYOK),
                 la relación contractual y la responsabilidad del tratamiento de datos con ese
-                proveedor recae en el operador de CareCentral, no en Lovable.</li>
+                proveedor recae en el operador de MILI, no en Lovable.</li>
               </ul>
             </TabsContent>
           </Tabs>

@@ -83,16 +83,16 @@ export default function Especialista() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>{`${nombreCompleto} · ${mainSpec?.nombre ?? "Especialista"} · CareCentral`}</title>
+        <title>{`${nombreCompleto} · ${mainSpec?.nombre ?? "Especialista"} · MILI`}</title>
         <meta
           name="description"
           content={
             pro.bio?.slice(0, 155) ??
-            `Reserva consulta con ${nombreCompleto}${mainSpec ? `, ${mainSpec.nombre}` : ""}. Reseñas verificadas y precio transparente en CareCentral.`
+            `Reserva consulta con ${nombreCompleto}${mainSpec ? `, ${mainSpec.nombre}` : ""}. Reseñas verificadas y precio transparente en MILI.`
           }
         />
         <link rel="canonical" href={`https://carecentral.live/especialista/${pro.slug}`} />
-        <meta property="og:title" content={`${nombreCompleto} en CareCentral`} />
+        <meta property="og:title" content={`${nombreCompleto} en MILI`} />
         <meta
           property="og:url"
           content={`https://carecentral.live/especialista/${pro.slug}`}
@@ -383,7 +383,7 @@ export default function Especialista() {
             <Card className="rounded-3xl border-primary/30 bg-primary/5">
               <CardContent className="space-y-2 p-6 text-sm">
                 <p className="font-heading text-base font-semibold text-primary">
-                  Con CareCentral obtienes más
+                  Con MILI obtienes más
                 </p>
                 <ul className="space-y-1 text-xs text-muted-foreground">
                   <li>✓ Expediente clínico firmado y verificable</li>

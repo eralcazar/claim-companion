@@ -76,7 +76,7 @@ export default function Buscar() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>Buscar especialistas en salud · CareCentral</title>
+        <title>Buscar especialistas en salud · MILI</title>
         <meta
           name="description"
           content="Encuentra médicos, dentistas, nutriólogos, laboratorios y enfermería a domicilio verificados. Precio transparente y reseñas reales de pacientes."

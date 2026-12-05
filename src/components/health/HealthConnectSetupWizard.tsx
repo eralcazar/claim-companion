@@ -140,11 +140,11 @@ export function HealthConnectSetupWizard() {
       ),
     },
     {
-      title: "Autoriza a CareCentral a leer Health Connect",
+      title: "Autoriza a MILI a leer Health Connect",
       body: (
         <div className="space-y-3 text-sm">
           <p>
-            Este paso solo funciona desde la app móvil (Capacitor) de CareCentral. Se abrirá el
+            Este paso solo funciona desde la app móvil (Capacitor) de MILI. Se abrirá el
             diálogo de permisos de Health Connect para que apruebes la lectura de tus métricas.
           </p>
           <Button
@@ -174,7 +174,7 @@ export function HealthConnectSetupWizard() {
             <Alert>
               <AlertTitle className="text-xs">Solo en app móvil</AlertTitle>
               <AlertDescription className="text-xs">
-                Estás viendo CareCentral desde el navegador. Descarga la app Android para completar
+                Estás viendo MILI desde el navegador. Descarga la app Android para completar
                 este paso.
               </AlertDescription>
             </Alert>

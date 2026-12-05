@@ -10,6 +10,8 @@ export type ChatMessage = {
   content: string;
   tokens_used?: number;
   created_at?: string;
+  /** Acciones de la app que MILI sugiere (solo en modo MILI); la persona las confirma aparte. */
+  actions?: string[];
 };
 
 export type MonthlyLimitInfo = { used: number; cap: number; resets_at: string } | null;
@@ -78,7 +80,7 @@ export function useKariChat() {
   }, [conversationId]);
 
   const sendMessage = useCallback(
-    async (text: string) => {
+    async (text: string, extra?: Record<string, unknown>) => {
       if (!user || !text.trim()) return;
       setError(null);
       setSending(true);
@@ -92,7 +94,7 @@ export function useKariChat() {
 
       try {
         const { data, error: invokeErr } = await supabase.functions.invoke("ai-kari-chat", {
-          body: { conversation_id: conversationId, message: text },
+          body: { conversation_id: conversationId, message: text, ...(extra ?? {}) },
         });
 
         if (invokeErr) {
@@ -137,6 +139,7 @@ export function useKariChat() {
             role: "assistant",
             content: data?.assistant ?? "",
             tokens_used: data?.tokens_used,
+            actions: Array.isArray(data?.suggested_actions) ? data.suggested_actions : undefined,
           },
         ]);
 

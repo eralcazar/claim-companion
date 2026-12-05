@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plus, Search } from "lucide-react";
@@ -24,6 +25,18 @@ export default function Recetas() {
   const [editing, setEditing] = useState<any>(null);
   const [estado, setEstado] = useState<string>("all");
   const [q, setQ] = useState("");
+
+  // Borrador preparado por MILI: se abre el formulario de siempre para que el médico revise y guarde.
+  const location = useLocation();
+  const navigate = useNavigate();
+  const miliDraft = (location.state as { miliDraft?: unknown } | null)?.miliDraft;
+  useEffect(() => {
+    if (!miliDraft || !canCreate) return;
+    setEditing(miliDraft);
+    setOpen(true);
+    navigate(location.pathname, { replace: true, state: null });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [miliDraft]);
 
   const filtered = recetas.filter((r) => {
     if (estado !== "all" && r.estado !== estado) return false;

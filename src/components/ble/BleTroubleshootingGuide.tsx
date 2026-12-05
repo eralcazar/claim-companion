@@ -73,7 +73,7 @@ export function BleTroubleshootingGuide({ lastError }: { lastError?: string | nu
         <AccordionItem value="incompatible">
           <AccordionTrigger>6. ¿Y si mi dispositivo no es compatible?</AccordionTrigger>
           <AccordionContent className="text-sm space-y-1">
-            <p>CareCentral usa perfiles BLE estándar (BP 0x1810, PLX 0x1822, HTS 0x1809, HRS 0x180D).</p>
+            <p>MILI usa perfiles BLE estándar (BP 0x1810, PLX 0x1822, HTS 0x1809, HRS 0x180D).</p>
             <p>Dispositivos con protocolos propietarios (Xiaomi Mi Band, algunos Fitbit) no funcionan directamente. Revisa el catálogo de dispositivos compatibles.</p>
           </AccordionContent>
         </AccordionItem>

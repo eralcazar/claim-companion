@@ -130,7 +130,7 @@ export function RequestDeviceIntegrationDialog({
             Solicitar integración de un modelo
           </DialogTitle>
           <DialogDescription>
-            ¿Tu dispositivo no está en el catálogo? Cuéntanos los datos y el equipo CareCentral evaluará su integración.
+            ¿Tu dispositivo no está en el catálogo? Cuéntanos los datos y el equipo MILI evaluará su integración.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3">

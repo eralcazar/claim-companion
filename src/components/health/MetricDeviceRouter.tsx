@@ -48,7 +48,7 @@ export function MetricDeviceRouter() {
       <CardContent className="space-y-3">
         <p className="text-sm text-muted-foreground">
           Cuando tenés varios dispositivos conectados a la vez, elegí cuál usar por métrica.
-          Si dos dispositivos reportan la misma medición al mismo tiempo, CareCentral se queda
+          Si dos dispositivos reportan la misma medición al mismo tiempo, MILI se queda
           con el que marques como preferido.
         </p>
 

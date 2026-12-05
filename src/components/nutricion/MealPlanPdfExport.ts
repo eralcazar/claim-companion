@@ -14,7 +14,7 @@ export function exportMealPlanPdf(plan: MealPlan, items: MealPlanItem[], patient
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(20);
-  doc.text("CareCentral", 30, 32);
+  doc.text("MILI", 30, 32);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(11);
   doc.text("Plan nutricional semanal", 30, 50);
@@ -98,7 +98,7 @@ export function exportMealPlanPdf(plan: MealPlan, items: MealPlanItem[], patient
   doc.setFontSize(8);
   doc.setTextColor(100, 116, 139);
   doc.text(
-    `Generado por CareCentral · ${new Date().toLocaleString("es-MX")} · Documento informativo, no sustituye consulta médica.`,
+    `Generado por MILI · ${new Date().toLocaleString("es-MX")} · Documento informativo, no sustituye consulta médica.`,
     30, pageHeight - 20,
   );
 

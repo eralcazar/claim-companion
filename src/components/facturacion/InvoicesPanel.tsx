@@ -175,7 +175,7 @@ function printInvoice(inv: any) {
     .total{font-size:18px;font-weight:700;text-align:right;margin-top:16px}
     .header{display:flex;justify-content:space-between;align-items:flex-start}
     </style></head><body>
-    <div class="header"><div><h1>Recibo de honorarios</h1><div class="muted">CareCentral</div></div>
+    <div class="header"><div><h1>Recibo de honorarios</h1><div class="muted">MILI</div></div>
     <div style="text-align:right"><div style="font-family:monospace;font-size:14px">${inv.folio}</div>
     <div class="muted">${new Date(inv.fecha).toLocaleDateString("es-MX")}</div></div></div>
     <hr style="margin:20px 0;border:none;border-top:1px solid #e2e8f0"/>

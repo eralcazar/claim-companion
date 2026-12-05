@@ -125,7 +125,7 @@ export function ImportedReadingsPdfExport() {
       const pages = doc.getNumberOfPages();
       for (let i = 1; i <= pages; i++) {
         doc.setPage(i);
-        doc.text(`CareCentral · Página ${i}/${pages}`, 14, 290);
+        doc.text(`MILI · Página ${i}/${pages}`, 14, 290);
       }
 
       doc.save(`lecturas_${from}_${to}.pdf`);

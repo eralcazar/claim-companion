@@ -34,7 +34,7 @@ export type CompatibleDevice = {
 
 const BLE_STEPS = [
   "Activa el Bluetooth en tu teléfono o computadora (Chrome/Edge en desktop).",
-  "Abre CareCentral y ve a Dispositivos → Probar conexión.",
+  "Abre MILI y ve a Dispositivos → Probar conexión.",
   "Enciende el dispositivo y ponlo en modo emparejamiento.",
   "Selecciónalo del listado que aparece en el navegador.",
   "Realiza una medición y verifica que llegue a tu expediente.",
@@ -43,15 +43,15 @@ const BLE_STEPS = [
 const HC_STEPS = [
   "Instala la app oficial del fabricante y empareja el dispositivo desde ahí.",
   "Otorga permisos a la app para escribir en Google Health Connect.",
-  "En CareCentral, abre Historial de salud → Sincronizar wearables.",
-  "Autoriza a CareCentral a leer Frecuencia cardíaca, SpO₂ y Actividad.",
+  "En MILI, abre Historial de salud → Sincronizar wearables.",
+  "Autoriza a MILI a leer Frecuencia cardíaca, SpO₂ y Actividad.",
   "Pulsa Sincronizar ahora para importar los datos.",
 ];
 
 const HK_STEPS = [
   "Empareja el dispositivo con la app del fabricante o con Apple Watch.",
   "Verifica que los datos aparezcan en la app Salud de iOS.",
-  "Abre CareCentral (iOS) → Historial de salud → Conectar HealthKit.",
+  "Abre MILI (iOS) → Historial de salud → Conectar HealthKit.",
   "Autoriza acceso de lectura a Frecuencia cardíaca, SpO₂ y Actividad.",
   "Pulsa Sincronizar ahora.",
 ];
@@ -435,7 +435,7 @@ export const COMPATIBLE_DEVICES: CompatibleDevice[] = [
     priceUsd: "$50–65",
     tested: true,
     notes:
-      "Verificada por el equipo CareCentral: usa Mi Fitness y el puente Google Health Connect igual que la Band 9 ya verificada. Se validaron lecturas de frecuencia cardiaca, SpO2, actividad y sueño en Android 14.",
+      "Verificada por el equipo MILI: usa Mi Fitness y el puente Google Health Connect igual que la Band 9 ya verificada. Se validaron lecturas de frecuencia cardiaca, SpO2, actividad y sueño en Android 14.",
     readingReliability: {
       heart_rate: {
         level: "reference",
@@ -497,7 +497,7 @@ export const COMPATIBLE_DEVICES: CompatibleDevice[] = [
     pairingSteps: [
       "Empareja el Band 9 con Huawei Health.",
       "Exporta datos manualmente a CSV desde Huawei Health.",
-      "En CareCentral, usa Historial de salud → Importar CSV para cargar frecuencia cardíaca.",
+      "En MILI, usa Historial de salud → Importar CSV para cargar frecuencia cardíaca.",
     ],
     priceTier: "económico",
     priceUsd: "$50–70",
@@ -519,7 +519,7 @@ export const COMPATIBLE_DEVICES: CompatibleDevice[] = [
     priceTier: "premium",
     priceUsd: "$249",
     tested: true,
-    notes: "Se integra nativamente con HealthKit. Requiere app iOS de CareCentral (Capacitor).",
+    notes: "Se integra nativamente con HealthKit. Requiere app iOS de MILI (Capacitor).",
   },
   {
     id: "fitbit-charge-6",
@@ -781,7 +781,7 @@ export const COMPATIBLE_DEVICES: CompatibleDevice[] = [
     priceTier: "económico",
     priceUsd: "$15–25",
     tested: false,
-    notes: "Usa app propietaria (Da Fit / FitCloudPro) sin exportación oficial. Datos no importables a CareCentral.",
+    notes: "Usa app propietaria (Da Fit / FitCloudPro) sin exportación oficial. Datos no importables a MILI.",
   },
   {
     id: "y68-d20",

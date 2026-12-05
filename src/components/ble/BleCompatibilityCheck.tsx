@@ -89,7 +89,7 @@ export function BleCompatibilityCheck() {
       <CardContent className="space-y-3">
         <p className="text-sm text-muted-foreground">
           Escaneá un dispositivo BLE cercano para confirmar si expone servicios GATT estándar
-          (compatible con CareCentral) o un protocolo propietario (requiere app del fabricante).
+          (compatible con MILI) o un protocolo propietario (requiere app del fabricante).
         </p>
 
         {!available && (

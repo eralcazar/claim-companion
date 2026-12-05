@@ -45,7 +45,7 @@ export default function ShareView() {
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
           <Link to="/" className="flex items-center gap-2">
             <CareCentralLogo className="h-8 w-8" />
-            <span className="font-semibold">CareCentral</span>
+            <span className="font-semibold">MILI</span>
           </Link>
           <Button asChild size="sm" variant="outline">
             <Link to="/login">Iniciar sesión</Link>
@@ -71,7 +71,7 @@ export default function ShareView() {
             <CardContent>
               <p className="text-muted-foreground">{errorLabels[(result as any).error] ?? "No se pudo cargar el enlace."}</p>
               <Button asChild className="mt-4">
-                <Link to="/">Ir a CareCentral</Link>
+                <Link to="/">Ir a MILI</Link>
               </Button>
             </CardContent>
           </Card>
@@ -96,7 +96,7 @@ export default function ShareView() {
                 </div>
                 <h3 className="text-lg font-semibold">¿Quieres acceso completo a tu expediente?</h3>
                 <p className="text-sm text-muted-foreground">
-                  Regístrate gratis en CareCentral para guardar tus citas, recetas, estudios y expediente médico en un solo lugar.
+                  Regístrate gratis en MILI para guardar tus citas, recetas, estudios y expediente médico en un solo lugar.
                 </p>
                 <Button asChild size="lg" className="w-full sm:w-auto">
                   <Link to="/login">
@@ -125,7 +125,7 @@ function ResourceCard({ type, data }: { type: string; data: any }) {
   return (
     <Card>
       <CardHeader>
-        <Badge className="w-fit" variant="secondary">Compartido en CareCentral</Badge>
+        <Badge className="w-fit" variant="secondary">Compartido en MILI</Badge>
         <CardTitle>{titleMap[type] ?? "Documento"}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3 text-sm">

@@ -69,7 +69,7 @@ export function HealthDevicesPanel() {
 
         {isWeb ? (
           <p className="text-xs text-muted-foreground">
-            Instalá la app móvil de CareCentral para sincronizar tu smartwatch (Apple Watch, Fitbit,
+            Instalá la app móvil de MILI para sincronizar tu smartwatch (Apple Watch, Fitbit,
             Garmin, Xiaomi, Wear OS, etc.) vía Apple Health o Health Connect.
           </p>
         ) : (

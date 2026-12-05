@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import logo3d from "@/assets/carecentral-logo-3d.png";
 
 interface Props {
   className?: string;
@@ -7,37 +6,31 @@ interface Props {
   withText?: boolean;
 }
 
+/**
+ * Marca en texto. El logotipo definitivo de MILI está pendiente, así que se
+ * muestra el nombre (o su inicial) con los colores de la marca.
+ */
 export function CareCentralLogo({ className, size = 40, withText = false }: Props) {
-  // El PNG 3D ya incluye logo + wordmark integrados.
-  // - withText=true  => mostramos la imagen completa (logo + "CareCentral")
-  // - withText=false => recortamos para mostrar solo el ícono superior
   if (withText) {
     return (
-      <img
-        src={logo3d}
-        alt="CareCentral"
-        className={cn("inline-block object-contain", className)}
-        style={{ height: size * 1.6, width: "auto" }}
-      />
+      <span
+        role="img"
+        aria-label="MILI"
+        className={cn("inline-block bg-clip-text font-heading font-extrabold leading-none tracking-tight text-transparent", className)}
+        style={{ fontSize: Math.round(size * 0.62), backgroundImage: "var(--gradient-brand)" }}
+      >
+        MILI
+      </span>
     );
   }
-  // Solo ícono: recortamos el ~65% superior del PNG (que contiene el círculo+cruz+mano).
   return (
-    <div
-      className={cn("inline-block overflow-hidden", className)}
-      style={{ width: size, height: size }}
+    <span
+      role="img"
+      aria-label="MILI"
+      className={cn("inline-flex items-center justify-center rounded-lg font-heading font-extrabold leading-none text-primary-foreground", className)}
+      style={{ width: size, height: size, fontSize: Math.round(size * 0.5), background: "var(--gradient-brand)" }}
     >
-      <img
-        src={logo3d}
-        alt="CareCentral"
-        style={{
-          width: size,
-          height: size / 0.65,
-          objectFit: "cover",
-          objectPosition: "center top",
-          display: "block",
-        }}
-      />
-    </div>
+      M
+    </span>
   );
 }

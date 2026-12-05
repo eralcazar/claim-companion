@@ -63,7 +63,7 @@ export function ShareLinkDialog({ open, onOpenChange, resourceType, resourceId, 
     const msg =
       whatsappMessage?.(url) ??
       // Fallback: mensaje genérico si el llamador no personalizó
-      `📎 *${resourceLabels[resourceType]} — CareCentral*${title ? `\n${title}` : ""}\n\n🔗 ${url}\n\nRegístrate gratis en CareCentral para acceder a tu expediente médico completo.`;
+      `📎 *${resourceLabels[resourceType]} — MILI*${title ? `\n${title}` : ""}\n\n🔗 ${url}\n\nRegístrate gratis en MILI para acceder a tu expediente médico completo.`;
     window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
   };
 

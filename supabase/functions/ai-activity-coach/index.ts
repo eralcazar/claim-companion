@@ -34,7 +34,7 @@ const corsHeaders = {
 
 const DEFAULT_MODEL = "google/gemini-2.5-flash-lite";
 
-const SYSTEM_PROMPT = `Eres un coach de actividad física de CareCentral. Hablas español de México, cálido y claro.
+const SYSTEM_PROMPT = `Eres un coach de actividad física de MILI. Hablas español de México, cálido y claro.
 
 Tu tarea: analizar los datos de actividad, frecuencia cardiaca, sueño y condiciones médicas del paciente y devolver una respuesta JSON con:
 - summary: 2-3 oraciones sobre cómo va la actividad del paciente.

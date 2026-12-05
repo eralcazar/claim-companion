@@ -49,7 +49,7 @@ export function KeyboardShortcutsHelp() {
           <DialogHeader>
             <DialogTitle>Atajos de teclado</DialogTitle>
             <DialogDescription>
-              Navega por CareCentral sin salir del teclado.
+              Navega por MILI sin salir del teclado.
             </DialogDescription>
           </DialogHeader>
           <ul className="divide-y divide-border" aria-label="Lista de atajos">

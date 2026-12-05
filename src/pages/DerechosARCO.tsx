@@ -38,7 +38,7 @@ export default function DerechosARCO() {
   const [phone, setPhone] = useState("");
 
   useEffect(() => {
-    document.title = "Derechos ARCO · CareCentral";
+    document.title = "Derechos ARCO · MILI";
   }, []);
 
   useEffect(() => {

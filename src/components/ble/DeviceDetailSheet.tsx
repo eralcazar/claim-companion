@@ -202,7 +202,7 @@ export function DeviceDetailSheet({
                   })}
                 </ul>
                 <p className="text-[11px] text-muted-foreground mt-3">
-                  La confiabilidad la define el equipo CareCentral según el protocolo de sincronización y validaciones internas.
+                  La confiabilidad la define el equipo MILI según el protocolo de sincronización y validaciones internas.
                 </p>
               </div>
             ) : (
@@ -293,7 +293,7 @@ export function DeviceDetailSheet({
                     Solicitar prueba oficial
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Este modelo tiene un estado <span className="font-medium">{STATUS_LABELS[device.compatibilityStatus].toLowerCase()}</span>. Pide al equipo CareCentral verificarlo y publicar la evidencia.
+                    Este modelo tiene un estado <span className="font-medium">{STATUS_LABELS[device.compatibilityStatus].toLowerCase()}</span>. Pide al equipo MILI verificarlo y publicar la evidencia.
                   </p>
                 </div>
                 <Button size="sm" onClick={() => setRequestOpen(true)} disabled={!!req && req.status !== "rejected"}>

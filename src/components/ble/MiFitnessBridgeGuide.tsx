@@ -10,8 +10,8 @@ const ANDROID_STEPS: string[] = [
   "Instala Health Connect desde Google Play si tu teléfono no lo trae preinstalado.",
   "En Mi Fitness abre Perfil → Ajustes → Servicios de terceros → Health Connect y actívalo.",
   "Otorga permisos de escritura para: Frecuencia cardíaca, SpO₂, Pasos, Distancia y Sueño.",
-  "Abre CareCentral y entra a Historial de salud → Sincronizar wearables → Health Connect.",
-  "Autoriza a CareCentral a leer los mismos permisos concedidos a Mi Fitness.",
+  "Abre MILI y entra a Historial de salud → Sincronizar wearables → Health Connect.",
+  "Autoriza a MILI a leer los mismos permisos concedidos a Mi Fitness.",
   "Pulsa Sincronizar ahora y verifica que las lecturas aparezcan en tu expediente.",
 ];
 
@@ -21,7 +21,7 @@ const IOS_STEPS: string[] = [
   "En la app puente empareja tu banda por Bluetooth siguiendo el asistente.",
   "En la app puente activa la integración con Apple Salud y otorga permisos de escritura para Frecuencia cardíaca, SpO₂, Pasos y Sueño.",
   "Abre la app Salud de iOS y confirma que ves lecturas recientes de tu banda.",
-  "Abre CareCentral (iOS) y entra a Historial de salud → Conectar HealthKit.",
+  "Abre MILI (iOS) y entra a Historial de salud → Conectar HealthKit.",
   "Autoriza lectura de Frecuencia cardíaca, SpO₂, Actividad y Sueño.",
   "Pulsa Sincronizar ahora y verifica que las lecturas se importen.",
 ];

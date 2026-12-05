@@ -40,7 +40,7 @@ function exportRecipesPdf(recipes: NutritionRecipe[], patientName: string) {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
-  doc.text("CareCentral — Recetas y macros", 30, 32);
+  doc.text("MILI — Recetas y macros", 30, 32);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.text(`Paciente: ${patientName} · Generado: ${format(new Date(), "yyyy-MM-dd HH:mm")}`, 30, 50);

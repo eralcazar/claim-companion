@@ -25,7 +25,7 @@ export function SessionPdfExport({ session, sets, catalog, previousSets = [] }: 
 
       const doc = new jsPDF();
       doc.setFontSize(16);
-      doc.text("Resumen de sesión — CareCentral", 14, 18);
+      doc.text("Resumen de sesión — MILI", 14, 18);
       doc.setFontSize(10);
       doc.text(
         `Fecha: ${format(parseISO(session.fecha), "PPP", { locale: es })}  ·  ${session.environment}${session.location_label ? " · " + session.location_label : ""}`,
@@ -136,7 +136,7 @@ export function SessionPdfExport({ session, sets, catalog, previousSets = [] }: 
       doc.setFontSize(8);
       doc.setTextColor(120);
       doc.text(
-        "Generado por CareCentral — Este resumen es informativo y no reemplaza la valoración profesional.",
+        "Generado por MILI — Este resumen es informativo y no reemplaza la valoración profesional.",
         14, 290
       );
       doc.save(`entrenamiento_${session.fecha}.pdf`);

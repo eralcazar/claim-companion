@@ -62,7 +62,7 @@ export function RequestDeviceTestDialog({
             Solicitar prueba del dispositivo
           </DialogTitle>
           <DialogDescription>
-            El equipo CareCentral evaluará <span className="font-medium">{device.name}</span> y publicará la evidencia cuando quede verificado.
+            El equipo MILI evaluará <span className="font-medium">{device.name}</span> y publicará la evidencia cuando quede verificado.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3">

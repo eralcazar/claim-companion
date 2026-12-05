@@ -4,7 +4,7 @@ import { supabaseForUser, unauthenticated, jsonResult, errorResult } from "../su
 export default defineTool({
   name: "whoami",
   title: "Quién soy",
-  description: "Devuelve el perfil, rol activo y roles del usuario conectado en CareCentral.",
+  description: "Devuelve el perfil, rol activo y roles del usuario conectado en MILI.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async (_input, ctx) => {

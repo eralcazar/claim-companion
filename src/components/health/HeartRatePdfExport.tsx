@@ -145,7 +145,7 @@ export function HeartRatePdfExport({ fromISO, toISO }: Props) {
           doc.setFontSize(8);
           doc.setTextColor(120);
           doc.text(
-            `CareCentral · Página ${doc.getCurrentPageInfo().pageNumber} de ${pageCount}`,
+            `MILI · Página ${doc.getCurrentPageInfo().pageNumber} de ${pageCount}`,
             pageW / 2,
             doc.internal.pageSize.getHeight() - 20,
             { align: "center" },

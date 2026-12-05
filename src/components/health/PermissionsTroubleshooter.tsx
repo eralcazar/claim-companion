@@ -76,8 +76,8 @@ export function PermissionsTroubleshooter() {
                   Si rechazaste los permisos, la app queda bloqueada hasta que los reautorices desde el sistema.
                 </p>
                 <ol className="list-decimal ml-5 space-y-1">
-                  <li>Android: <b>Ajustes → Apps → Health Connect → Permisos y datos → CareCentral</b> y activá lectura de FC, SpO₂, pasos, sueño y temperatura.</li>
-                  <li>iOS: <b>Ajustes → Salud → Acceso a datos y dispositivos → CareCentral</b> y activá todas las categorías necesarias.</li>
+                  <li>Android: <b>Ajustes → Apps → Health Connect → Permisos y datos → MILI</b> y activá lectura de FC, SpO₂, pasos, sueño y temperatura.</li>
+                  <li>iOS: <b>Ajustes → Salud → Acceso a datos y dispositivos → MILI</b> y activá todas las categorías necesarias.</li>
                   <li>Volvé a la app y pulsá <b>Sincronizar ahora</b> desde la ficha del dispositivo.</li>
                 </ol>
                 <p className="text-xs text-muted-foreground">
@@ -109,7 +109,7 @@ export function PermissionsTroubleshooter() {
                   <li>Verificá que el Bluetooth del teléfono/PC esté activo y que no esté conectado a otra app (cerrala primero).</li>
                   <li>Reiniciá el dispositivo (quitá la batería o mantené el botón 10s).</li>
                   <li>Acercalo a menos de 1 metro durante el emparejamiento inicial.</li>
-                  <li>Si nunca fue emparejado, hacelo primero desde la app oficial del fabricante y luego reintentá desde CareCentral.</li>
+                  <li>Si nunca fue emparejado, hacelo primero desde la app oficial del fabricante y luego reintentá desde MILI.</li>
                 </ul>
               </AccordionContent>
             </AccordionItem>
@@ -120,7 +120,7 @@ export function PermissionsTroubleshooter() {
               </AccordionTrigger>
               <AccordionContent className="text-sm space-y-2">
                 <ul className="list-disc ml-5 space-y-1">
-                  <li>Abrí la app del fabricante y forzá una sincronización manual del reloj/banda; luego reintentá en CareCentral.</li>
+                  <li>Abrí la app del fabricante y forzá una sincronización manual del reloj/banda; luego reintentá en MILI.</li>
                   <li>Revisá el rango de fechas: por defecto se importan los últimos 30 días desde la última sync exitosa.</li>
                   <li>Comprobá el <b>Historial de importaciones</b> para ver si hubo errores registrados.</li>
                 </ul>
@@ -130,7 +130,7 @@ export function PermissionsTroubleshooter() {
             <AccordionItem value="unknown">
               <AccordionTrigger className="text-sm">Otro problema</AccordionTrigger>
               <AccordionContent className="text-sm space-y-2">
-                <p>Ejecutá el diagnóstico rápido y usá <b>Solicitar prueba oficial</b> desde la ficha del dispositivo para que el equipo CareCentral revise tu caso con la evidencia.</p>
+                <p>Ejecutá el diagnóstico rápido y usá <b>Solicitar prueba oficial</b> desde la ficha del dispositivo para que el equipo MILI revise tu caso con la evidencia.</p>
               </AccordionContent>
             </AccordionItem>
           </Accordion>

@@ -37,7 +37,7 @@ export default function PharmacyComparator() {
             </CardHeader>
             <CardContent>
               <div className="flex justify-between items-baseline">
-                <span className="text-sm">Precio en CareCentral</span>
+                <span className="text-sm">Precio en MILI</span>
                 <span className="text-3xl font-bold tabular-nums">${(data.producto.precio_centavos / 100).toFixed(2)}</span>
               </div>
             </CardContent>

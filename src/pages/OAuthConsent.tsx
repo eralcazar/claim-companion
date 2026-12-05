@@ -116,12 +116,12 @@ export default function OAuthConsent() {
                   <ShieldCheck className="h-6 w-6 text-primary" />
                 </div>
                 <h1 className="font-heading text-lg font-bold text-foreground">
-                  Conectar {details?.client?.name ?? "aplicación"} a CareCentral
+                  Conectar {details?.client?.name ?? "aplicación"} a MILI
                 </h1>
               </div>
               <p className="text-sm text-muted-foreground">
                 {details?.client?.name ?? "La aplicación"} podrá acceder a las herramientas
-                de CareCentral mientras tú estés conectado. Solo verá los datos que tu
+                de MILI mientras tú estés conectado. Solo verá los datos que tu
                 cuenta puede ver (se respetan los permisos por rol y RLS).
               </p>
               {details?.scope && (
@@ -132,7 +132,7 @@ export default function OAuthConsent() {
               )}
               <p className="text-xs text-muted-foreground">
                 Esto no evita las políticas de acceso ni el resguardo de datos clínicos de
-                CareCentral. Puedes revocar la conexión en cualquier momento.
+                MILI. Puedes revocar la conexión en cualquier momento.
               </p>
               <div className="flex flex-col gap-2 sm:flex-row-reverse">
                 <Button

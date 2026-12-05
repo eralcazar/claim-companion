@@ -24,7 +24,7 @@ function xmlEscape(s: string): string {
 
 export function buildGpx(route: GpxRouteMeta, points: GpxPoint[]): string {
   const name = xmlEscape(
-    `CareCentral ${route.activity_type ?? "recorrido"} ${
+    `MILI ${route.activity_type ?? "recorrido"} ${
       route.started_at ? new Date(route.started_at).toISOString() : ""
     }`.trim(),
   );
@@ -39,7 +39,7 @@ export function buildGpx(route: GpxRouteMeta, points: GpxPoint[]): string {
     })
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="CareCentral" xmlns="http://www.topografix.com/GPX/1/1">
+<gpx version="1.1" creator="MILI" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata>
     <name>${name}</name>
     <time>${time}</time>

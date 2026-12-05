@@ -108,7 +108,7 @@ function errorResult(message) {
 var whoami_default = defineTool({
   name: "whoami",
   title: "Qui\xE9n soy",
-  description: "Devuelve el perfil, rol activo y roles del usuario conectado en CareCentral.",
+  description: "Devuelve el perfil, rol activo y roles del usuario conectado en MILI.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async (_input, ctx) => {
@@ -306,9 +306,9 @@ var get_patient_summary_default = defineTool8({
 var projectRef = "zspetfkvdnhdbtcdwgry";
 var mcp_default = defineMcp({
   name: "carecentral-mcp",
-  title: "CareCentral MCP",
+  title: "MILI MCP",
   version: "0.1.0",
-  instructions: "Herramientas para CareCentral: expediente digital, recetas, farmacia (cat\xE1logo, inventario, \xF3rdenes) y estudios de laboratorio. Toda lectura respeta los permisos del usuario conectado (RLS). Empieza con `whoami` para conocer el rol y capacidades.",
+  instructions: "Herramientas para MILI: expediente digital, recetas, farmacia (cat\xE1logo, inventario, \xF3rdenes) y estudios de laboratorio. Toda lectura respeta los permisos del usuario conectado (RLS). Empieza con `whoami` para conocer el rol y capacidades.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated"

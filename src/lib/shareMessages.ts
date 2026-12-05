@@ -22,30 +22,30 @@ export function buildWhatsAppMessage(
   const lines: string[] = [];
   switch (resourceType) {
     case "appointment":
-      lines.push("🗓️ *Cita médica — CareCentral*");
+      lines.push("🗓️ *Cita médica — MILI*");
       if (ctx.date) lines.push(`📅 ${ctx.date}`);
       if (ctx.doctor) lines.push(`👨‍⚕️ ${ctx.doctor}${ctx.specialty ? ` · ${ctx.specialty}` : ""}`);
       if (ctx.location) lines.push(`📍 ${ctx.location}`);
       break;
     case "receta":
-      lines.push("💊 *Receta médica — CareCentral*");
+      lines.push("💊 *Receta médica — MILI*");
       if (ctx.folio) lines.push(`Folio: ${ctx.folio}`);
       if (ctx.doctor) lines.push(`Prescribe: ${ctx.doctor}`);
       if (ctx.date) lines.push(`Emitida: ${ctx.date}`);
       break;
     case "estudio":
-      lines.push("🧪 *Solicitud de estudio — CareCentral*");
+      lines.push("🧪 *Solicitud de estudio — MILI*");
       if (ctx.title) lines.push(ctx.title);
       if (ctx.doctor) lines.push(`Solicita: ${ctx.doctor}`);
       if (ctx.date) lines.push(`Fecha: ${ctx.date}`);
       break;
     case "claim":
-      lines.push("📄 *Solicitud a aseguradora — CareCentral*");
+      lines.push("📄 *Solicitud a aseguradora — MILI*");
       if (ctx.insurer) lines.push(`Aseguradora: ${ctx.insurer}`);
       if (ctx.folio) lines.push(`Folio: ${ctx.folio}`);
       break;
     case "format":
-      lines.push("📝 *Formato de aseguradora — CareCentral*");
+      lines.push("📝 *Formato de aseguradora — MILI*");
       if (ctx.insurer) lines.push(`Aseguradora: ${ctx.insurer}`);
       if (ctx.title) lines.push(ctx.title);
       break;
@@ -53,6 +53,6 @@ export function buildWhatsAppMessage(
   lines.push("");
   lines.push(`🔗 Ver detalles: ${url}`);
   lines.push("");
-  lines.push("Regístrate gratis en CareCentral para acceder a tu expediente médico completo.");
+  lines.push("Regístrate gratis en MILI para acceder a tu expediente médico completo.");
   return lines.join("\n");
 }

@@ -20,7 +20,7 @@ export function buildICS(events: ICSEvent[]): string {
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//CareCentral//ES",
+    "PRODID:-//MILI//ES",
     "CALSCALE:GREGORIAN",
   ];
   for (const e of events) {

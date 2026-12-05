@@ -135,7 +135,7 @@ export function WearableConnectionTest() {
       setAvailStatus(available ? "ok" : "error");
       if (!available) {
         const msg = platform === "web"
-            ? "Health Connect / Apple Salud solo están disponibles en la app móvil de CareCentral. Instalá la app en tu teléfono y volvé a probar."
+            ? "Health Connect / Apple Salud solo están disponibles en la app móvil de MILI. Instalá la app en tu teléfono y volvé a probar."
             : "El sistema no expone Health Connect / Apple Salud. Verificá que Health Connect esté instalado y actualizado (Play Store).";
         setFinalError(msg);
         setRunning(false);
@@ -149,7 +149,7 @@ export function WearableConnectionTest() {
       const granted = await requestHealthPermissions();
       setPermStatus(granted ? "ok" : "error");
       if (!granted) {
-        const msg = "No se otorgaron permisos. Abrí Ajustes → Health Connect (o Salud) → CareCentral y activá lectura de Frecuencia cardíaca, Pasos, Sueño y SpO₂.";
+        const msg = "No se otorgaron permisos. Abrí Ajustes → Health Connect (o Salud) → MILI y activá lectura de Frecuencia cardíaca, Pasos, Sueño y SpO₂.";
         setFinalError(msg);
         setRunning(false);
         await persistRun({
@@ -227,7 +227,7 @@ export function WearableConnectionTest() {
       <CardContent className="space-y-4">
         <p className="text-sm text-muted-foreground">
           Verificá permisos y qué métricas de tu wearable (FC, pasos, sueño, SpO₂) llegan a{" "}
-          <span className="font-medium">{platformLabel}</span> y por tanto a CareCentral.
+          <span className="font-medium">{platformLabel}</span> y por tanto a MILI.
         </p>
 
         <Button onClick={() => run()} disabled={running} className="w-full">

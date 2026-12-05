@@ -22,7 +22,7 @@ export function generateConnectionTestPdf(test: ConnectionTest & { metrics?: Con
   let y = 40;
 
   doc.setFontSize(16);
-  doc.text("CareCentral - Prueba de conexion con wearable", 40, y);
+  doc.text("MILI - Prueba de conexion con wearable", 40, y);
   y += 22;
   doc.setFontSize(10);
   doc.setTextColor(90);

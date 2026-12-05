@@ -151,7 +151,7 @@ export default function VerifyShare() {
           </CardContent>
         </Card>
         <p className="text-xs text-center text-muted-foreground">
-          CareCentral · Este enlace permite verificar la integridad sin acceder al expediente clínico.
+          MILI · Este enlace permite verificar la integridad sin acceder al expediente clínico.
         </p>
       </div>
     </div>

@@ -41,7 +41,7 @@ const navLinks = [
 const features = [
   { icon: FileText, title: "Expediente digital familiar", desc: "Toda la información médica de tu familia centralizada." },
   { icon: BellRing, title: "Recordatorios inteligentes", desc: "Medicamentos, citas y controles a tiempo." },
-  { icon: ScanLine, title: "Solicitudes con OCR", desc: "Sube facturas y CareCentral llena los formularios." },
+  { icon: ScanLine, title: "Solicitudes con OCR", desc: "Sube facturas y MILI llena los formularios." },
   { icon: Sparkles, title: "Asistente IA MILI", desc: "Tu asistente personal para dudas y trámites." },
 ];
 
@@ -199,7 +199,7 @@ export default function Landing() {
               Tu salud, <span className="text-primary">en un solo lugar</span>
             </h1>
             <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-              CareCentral reúne tu expediente digital, recordatorios, pólizas y solicitudes médicas.
+              MILI reúne tu expediente digital, recordatorios, pólizas y solicitudes médicas.
               Con MILI, tu asistente IA, todo es más simple.
             </p>
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
@@ -259,7 +259,7 @@ export default function Landing() {
           <div className="relative mx-auto w-44 sm:w-64 lg:w-72 animate-fade-in">
             <img
               src={kariAvatar.url}
-              alt="MILI, tu asistente médica de CareCentral"
+              alt="MILI, tu asistente médica"
               className="block aspect-[700/1043] w-full rounded-2xl border border-border object-contain shadow-xl"
             />
             <div className="mt-2 rounded-xl bg-foreground px-3.5 py-2 text-center text-xs font-medium text-background shadow-xl">
@@ -281,7 +281,7 @@ export default function Landing() {
               Tu salud y la de tu familia, <span className="text-primary">organizadas</span>
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Olvídate de carpetas con papeles y recordatorios sueltos. CareCentral guarda todo lo importante y te avisa cuando lo necesitas.
+              Olvídate de carpetas con papeles y recordatorios sueltos. MILI guarda todo lo importante y te avisa cuando lo necesitas.
             </p>
             <ul className="mt-6 space-y-3">
               {patientBenefits.map((b) => (
@@ -495,7 +495,7 @@ export default function Landing() {
               Comienza gratis con <span className="text-primary">5 OCR al mes</span>
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-              Crea tu cuenta y descubre cómo CareCentral simplifica el cuidado de tu salud.
+              Crea tu cuenta y descubre cómo MILI simplifica el cuidado de tu salud.
             </p>
             <Button asChild size="lg" className="mt-6 h-12 rounded-2xl px-8 text-base shadow-lg">
               <Link to="/login">
@@ -512,7 +512,7 @@ export default function Landing() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-6 text-sm text-muted-foreground sm:flex-row">
           <div className="flex items-center gap-2">
             <CareCentralLogo size={24} />
-            <span>© {new Date().getFullYear()} CareCentral</span>
+            <span>© {new Date().getFullYear()} MILI</span>
           </div>
           <nav className="flex items-center gap-5">
             <Link to="/legal#terminos" className="hover:text-foreground">

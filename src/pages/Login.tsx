@@ -75,7 +75,7 @@ export default function Login() {
           <div className="relative z-10 mt-2 w-48 sm:w-56 lg:w-64 self-center lg:self-start">
             <img
               src={kariAvatar.url}
-              alt="MILI, tu asistente de salud de CareCentral"
+              alt="MILI, tu asistente de salud"
               className="block aspect-[700/1043] w-full rounded-2xl border border-border object-contain shadow-xl"
               loading="eager"
             />
@@ -162,7 +162,7 @@ export default function Login() {
               >
                 Política de privacidad
               </Link>{" "}
-              de CareCentral.
+              de MILI.
             </p>
           </div>
 

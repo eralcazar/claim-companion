@@ -4548,6 +4548,74 @@ export type Database = {
         }
         Relationships: []
       }
+      mili_actions_audit: {
+        Row: {
+          action: string
+          active_role: string | null
+          created_at: string
+          error: string | null
+          id: string
+          idempotency_key: string
+          input: NonNullable<Json>
+          result: Json | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          active_role?: string | null
+          created_at?: string
+          error?: string | null
+          id?: string
+          idempotency_key: string
+          input?: NonNullable<Json>
+          result?: Json | null
+          status: string
+          user_id: string
+        }
+        Update: {
+          action?: string
+          active_role?: string | null
+          created_at?: string
+          error?: string | null
+          id?: string
+          idempotency_key?: string
+          input?: NonNullable<Json>
+          result?: Json | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      mili_memory: {
+        Row: {
+          created_at: string
+          id: string
+          key: string
+          updated_at: string
+          user_id: string
+          value: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          key: string
+          updated_at?: string
+          user_id: string
+          value: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          key?: string
+          updated_at?: string
+          user_id?: string
+          value?: string
+        }
+        Relationships: []
+      }
       notification_preferences: {
         Row: {
           clinical_alerts: boolean
@@ -7233,6 +7301,7 @@ export type Database = {
           terms_version: string | null
           tipo_identificacion: string | null
           titular_cuenta: string | null
+          ui_mode: string | null
           updated_at: string
           user_id: string
           vigencia_identificacion: string | null
@@ -7295,6 +7364,7 @@ export type Database = {
           terms_version?: string | null
           tipo_identificacion?: string | null
           titular_cuenta?: string | null
+          ui_mode?: string | null
           updated_at?: string
           user_id: string
           vigencia_identificacion?: string | null
@@ -7356,6 +7426,7 @@ export type Database = {
           terms_version?: string | null
           tipo_identificacion?: string | null
           titular_cuenta?: string | null
+          ui_mode?: string | null
           updated_at?: string
           user_id?: string
           vigencia_identificacion?: string | null
@@ -9039,6 +9110,13 @@ export type Database = {
           source: string
           source_url: string
           title: string
+        }[]
+      }
+      mili_related_patient_names: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          display_name: string
+          user_id: string
         }[]
       }
       pharmacy_customer_aging: {

@@ -39,7 +39,7 @@ export function WearableCompatibilityLookup() {
       return {
         variant: "destructive" as const,
         icon: XCircle,
-        title: "No compatible con CareCentral",
+        title: "No compatible con MILI",
         body: "Este modelo usa un protocolo propietario y no expone datos a Health Connect ni Apple Salud.",
       };
     }
@@ -49,8 +49,8 @@ export function WearableCompatibilityLookup() {
         icon: Smartphone,
         title: "Compatible vía Google Health Connect (Android)",
         body: isBridge
-          ? "Requiere la app oficial del fabricante como puente. Configurala para escribir en Health Connect y CareCentral la leerá."
-          : "Sincroniza directo desde la app del fabricante hacia Health Connect. CareCentral leerá desde ahí.",
+          ? "Requiere la app oficial del fabricante como puente. Configurala para escribir en Health Connect y MILI la leerá."
+          : "Sincroniza directo desde la app del fabricante hacia Health Connect. MILI leerá desde ahí.",
       };
     }
     if (isHK) {
@@ -58,7 +58,7 @@ export function WearableCompatibilityLookup() {
         variant: "default" as const,
         icon: Apple,
         title: "Compatible vía Apple Salud (iOS)",
-        body: "Se sincroniza automáticamente con la app Salud de iPhone. CareCentral en iOS lo importará al pulsar Sincronizar ahora.",
+        body: "Se sincroniza automáticamente con la app Salud de iPhone. MILI en iOS lo importará al pulsar Sincronizar ahora.",
       };
     }
     if (isBle) {
@@ -109,7 +109,7 @@ export function WearableCompatibilityLookup() {
             <AlertDescription className="text-xs">
               No lo tenemos catalogado todavía. Podés solicitar la integración desde el botón
               "Solicitar integración de un modelo" o realizar la Prueba paso a paso: si tu reloj
-              escribe en Health Connect / Apple Salud, CareCentral podrá leerlo aunque no esté en el catálogo.
+              escribe en Health Connect / Apple Salud, MILI podrá leerlo aunque no esté en el catálogo.
             </AlertDescription>
           </Alert>
         )}
