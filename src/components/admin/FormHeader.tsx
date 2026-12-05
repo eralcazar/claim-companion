@@ -4,7 +4,7 @@ import { ExternalLink } from "lucide-react";
 import {
   type Aseguradora,
   type Formulario,
-  getFormatoPublicUrl,
+  useFormatoUrl,
 } from "@/hooks/useFormatos";
 
 interface Props {
@@ -14,7 +14,7 @@ interface Props {
 }
 
 export function FormHeader({ formulario, aseguradora, totalCampos }: Props) {
-  const url = getFormatoPublicUrl(formulario.storage_path);
+  const url = useFormatoUrl(formulario.storage_path);
 
   return (
     <Card className="p-4">

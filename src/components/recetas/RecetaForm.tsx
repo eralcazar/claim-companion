@@ -148,10 +148,16 @@ export function RecetaForm({ open, onOpenChange, initial, defaultPatientId, defa
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{initial ? "Editar receta" : "Nueva receta"}</DialogTitle>
+          <DialogTitle>{initial?.id ? "Editar receta" : initial ? "Revisar borrador de receta" : "Nueva receta"}</DialogTitle>
         </DialogHeader>
         <div className="space-y-5">
-          {!defaultPatientId && (
+          {!initial?.id && initial?.patient_name && (
+            <div>
+              <Label>Paciente</Label>
+              <p className="rounded-md border bg-muted/50 px-3 py-2 text-sm">{initial.patient_name}</p>
+            </div>
+          )}
+          {!defaultPatientId && !(!initial?.id && initial?.patient_name) && (
             <div>
               <Label>Paciente *</Label>
               <PatientSelect value={form.patient_id} onChange={(id) => set("patient_id", id)} />

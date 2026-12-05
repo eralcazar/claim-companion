@@ -5,12 +5,12 @@ import { formCoordinates, type FormCoordinatesKey } from "./formCoordinates";
 const CHECK = "X";
 
 export async function getPDFFromStorage(path: string): Promise<ArrayBuffer> {
-  const { data } = supabase.storage.from("formatos").getPublicUrl(path);
-  const response = await fetch(data.publicUrl);
-  if (!response.ok) {
+  // El almacén de formatos es privado: se descarga con la sesión de la persona.
+  const { data, error } = await supabase.storage.from("formatos").download(path);
+  if (error || !data) {
     throw new Error(`No se pudo descargar el formato (${path}). ¿Está subido al bucket "formatos"?`);
   }
-  return response.arrayBuffer();
+  return data.arrayBuffer();
 }
 
 export async function generateFilledPDF(

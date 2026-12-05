@@ -120,7 +120,7 @@ export function validateAction(action: ActionKey, raw: unknown, ctx: Ctx): Valid
     if (!between(dias, 1, 365) || !Number.isInteger(dias)) return fail("Los días deben estar entre 1 y 365.");
     const indicacion = str(input.indicacion, 500);
     const draft = {
-      patient_id: input.patient_id, indicacion, observaciones: "", estado: "activa",
+      patient_id: input.patient_id, patient_name: patientName || "Paciente seleccionado", indicacion, observaciones: "", estado: "activa",
       items: [{ medicamento_nombre: medicamento, dosis, unidad_dosis: unidad, frecuencia, dias_a_tomar: dias, via_administracion: "oral", indicacion }],
     };
     return {

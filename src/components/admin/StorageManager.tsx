@@ -288,8 +288,12 @@ export function StorageManager() {
 
   const downloadFile = async (entry: Entry) => {
     const target = fullPath(entry.name);
-    const { data } = supabase.storage.from(BUCKET).getPublicUrl(target);
-    window.open(data.publicUrl, "_blank");
+    const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(target, 600);
+    if (error || !data?.signedUrl) {
+      toast.error("No se pudo descargar el archivo.");
+      return;
+    }
+    window.open(data.signedUrl, "_blank", "noopener,noreferrer");
   };
 
   const formatBytes = (bytes?: number) => {

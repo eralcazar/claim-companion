@@ -427,9 +427,19 @@ export function useImportCampos(formularioId: string | null) {
   });
 }
 
-export function getFormatoPublicUrl(storagePath: string) {
+/** Enlace temporal al PDF del formato (el almacén es privado). Vacío mientras se genera. */
+export function useFormatoUrl(storagePath: string): string {
   // storage_path stored like "formatos/ALLIANZ/informe_medico.pdf" — strip bucket prefix
   const path = storagePath.replace(/^formatos\//, "");
-  const { data } = supabase.storage.from("formatos").getPublicUrl(path);
-  return data.publicUrl;
+  const { data } = useQuery({
+    queryKey: ["formato_signed_url", path],
+    enabled: !!path,
+    staleTime: 30 * 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase.storage.from("formatos").createSignedUrl(path, 3600);
+      if (error) throw error;
+      return data.signedUrl;
+    },
+  });
+  return data ?? "";
 }

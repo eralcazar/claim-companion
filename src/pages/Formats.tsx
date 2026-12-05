@@ -1,4 +1,5 @@
 import { useAuth } from "@/contexts/AuthContext";
+import { getFormatoSignedUrl } from "@/lib/formatosStorage";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,7 +15,12 @@ function normalizeInsurerFolder(insurer: string): string {
   return (insurer || "").toUpperCase();
 }
 
-function downloadFile(url: string, fileName: string) {
+async function downloadFile(path: string, fileName: string) {
+  const url = await getFormatoSignedUrl(path);
+  if (!url) {
+    toast.error("No se pudo descargar el formato.");
+    return;
+  }
   const a = document.createElement("a");
   a.href = url;
   a.download = fileName;
@@ -101,9 +107,6 @@ export default function Formats() {
               </p>
             )}
             {formats.map((f) => {
-              const { data } = supabase.storage
-                .from("formatos")
-                .getPublicUrl(`${insurerFolder}/${f.file}`);
               return (
                 <div
                   key={f.id}
@@ -116,7 +119,7 @@ export default function Formats() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => downloadFile(data.publicUrl, f.file)}
+                    onClick={() => void downloadFile(`${insurerFolder}/${f.file}`, f.file)}
                   >
                     <Download className="h-4 w-4 mr-1" /> Descargar
                   </Button>

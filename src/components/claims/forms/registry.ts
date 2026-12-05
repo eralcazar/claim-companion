@@ -182,14 +182,12 @@ export function getFormatPublicUrl(insurer: string, formatId: string): string | 
  * Devuelve true si responde 200, false en cualquier otro caso.
  */
 export async function checkFormatExists(insurer: string, formatId: string): Promise<boolean> {
-  const url = getFormatPublicUrl(insurer, formatId);
-  if (!url) return false;
-  try {
-    const res = await fetch(url, { method: "HEAD" });
-    return res.ok;
-  } catch {
-    return false;
-  }
+  const ins = normalizeInsurer(insurer);
+  const fmt = (insurerFormats[ins] || []).find((f) => f.id === formatId);
+  if (!fmt) return false;
+  // Almacén privado: un enlace temporal solo se genera si el archivo existe y la persona puede leerlo.
+  const { data, error } = await supabase.storage.from("formatos").createSignedUrl(`${ins}/${fmt.file}`, 60);
+  return !error && !!data?.signedUrl;
 }
 
 /**

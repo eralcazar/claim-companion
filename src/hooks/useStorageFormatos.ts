@@ -182,8 +182,10 @@ export function useStorageFormatos() {
   );
 
   const downloadFile = useCallback((path: string) => {
-    const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
-    window.open(data.publicUrl, "_blank");
+    void supabase.storage.from(BUCKET).createSignedUrl(path, 600).then(({ data, error }) => {
+      if (error || !data?.signedUrl) toast.error("No se pudo descargar el archivo.");
+      else window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+    });
   }, []);
 
   return {

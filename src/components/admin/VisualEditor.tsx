@@ -7,7 +7,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { ChevronLeft, ChevronRight, Plus, Settings2, Sparkles, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  getFormatoPublicUrl,
+  useFormatoUrl,
   useCampos,
   useDeleteCampo,
   useUpdateCampoSilent,
@@ -59,7 +59,7 @@ export function VisualEditor({ formulario }: Props) {
   const remove = useDeleteCampo(formulario.id);
   const qc = useQueryClient();
 
-  const url = useMemo(() => getFormatoPublicUrl(formulario.storage_path), [formulario.storage_path]);
+  const url = useFormatoUrl(formulario.storage_path);
 
   const [page, setPage] = useState(1);
   const [numPages, setNumPages] = useState(formulario.total_paginas || 1);
