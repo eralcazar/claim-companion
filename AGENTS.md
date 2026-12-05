@@ -7,3 +7,6 @@
 - Files in private storage are opened with signed URLs or authenticated downloads, never public URLs; public URLs fail silently on private buckets.
 - Staff see patient names only through the related-patient-names database function, which returns names for existing relationships and nothing else from the profile.
 - Gate the authenticated layout on the current terms version and saved acceptance timestamp in the caller's profile; persist only after explicit confirmation so older acceptances never silently unlock a new version.
+- Clinical writes by staff (appointments, prescriptions, study orders, patient notifications) are gated in the database by the caller-relationship function, never by role alone; patient pickers list only readable profiles plus related-patient names, so the UI cannot offer a patient the database will reject.
+- The auth context reports loading until the signed-in user's roles are fetched; role-gated pages must wait for it before redirecting, or a direct page load bounces authorized users.
+- Database functions that hash or sign must include the extensions schema in their search path; a public-only path breaks every save that passes through the integrity trigger.

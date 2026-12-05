@@ -73,10 +73,16 @@ export function RecetaCard({ receta, onEdit }: Props) {
         supabase.from("profiles").select("full_name, first_name, paternal_surname, email, telefono_celular").eq("user_id", receta.doctor_id).maybeSingle(),
         supabase.from("medicos").select("cedula_general, telefono_consultorio, direccion_consultorio").eq("user_id", receta.doctor_id).maybeSingle(),
       ]);
+      // El médico no lee el perfil del paciente: su nombre llega por la función de nombres relacionados.
+      let relatedName: string | undefined;
+      if (!pat) {
+        const { data: rel } = await (supabase as any).rpc("mili_related_patient_names");
+        relatedName = (rel ?? []).find((r: any) => r.user_id === receta.patient_id)?.display_name;
+      }
       const nameOf = (p: any) => p?.full_name?.trim() || [p?.first_name, p?.paternal_surname].filter(Boolean).join(" ") || "—";
       generateRecetaPDF({
         receta: { ...receta, items },
-        patient: { nombre: nameOf(pat), email: pat?.email, telefono: pat?.telefono_celular },
+        patient: { nombre: pat ? nameOf(pat) : relatedName ?? "—", email: pat?.email, telefono: pat?.telefono_celular },
         doctor: {
           nombre: nameOf(doc),
           cedula: med?.cedula_general,

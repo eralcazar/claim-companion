@@ -35,8 +35,9 @@ export default function Recetas() {
     setEditing(miliDraft);
     setOpen(true);
     navigate(location.pathname, { replace: true, state: null });
+    // canCreate llega después de cargar los roles: sin él, un borrador abierto en carga directa se perdía.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [miliDraft]);
+  }, [miliDraft, canCreate]);
 
   const filtered = recetas.filter((r) => {
     if (estado !== "all" && r.estado !== estado) return false;

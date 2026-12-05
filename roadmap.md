@@ -14,6 +14,8 @@
 - [x] Fase 4: Pendientes y aviso diario con horas de silencio
 - [x] Fase 5 (parte 1): memoria visible de preferencias
 - [ ] Fase 5 (parte 2): entrada por voz — no construida; requiere prueba en teléfono real
-- [ ] Vista "Sistema" (administrador) sin probar en pantalla: falta una cuenta administradora ficticia
+- [x] Vista "Sistema" y las 22 pantallas de administración probadas con cuenta administradora ficticia; corregidas 6 que fallaban
 - [ ] Decisión del dueño: permitir que el médico vea las solicitudes de seguro de sus pacientes (hoy no puede; el informe MetLife queda para paciente, broker y administrador)
-- [ ] Decisión del dueño: exigir relación previa para que un médico cree citas o recetas a cualquier paciente desde las pantallas tradicionales
+- [x] Médicos solo crean citas, recetas y órdenes de estudio para pacientes con relación autorizada (probado con cuentas ficticias)
+- [x] Chat desplegado presentándose como MILI
+- [x] Probados informe MetLife, descarga de formatos y guardado de recetas; corregido el sello de integridad que impedía guardar

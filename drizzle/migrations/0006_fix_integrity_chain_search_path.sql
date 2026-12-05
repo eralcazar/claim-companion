@@ -1,0 +1,1 @@
+ALTER FUNCTION public.apply_integrity_chain() SET search_path = public, extensions;

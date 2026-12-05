@@ -284,7 +284,7 @@ export function RecetaForm({ open, onOpenChange, initial, defaultPatientId, defa
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>
           <Button onClick={submit} disabled={create.isPending || update.isPending || !canSubmit}>
-            {initial ? "Guardar cambios" : "Crear receta"}
+            {initial?.id ? "Guardar cambios" : "Crear receta"}
           </Button>
         </DialogFooter>
       </DialogContent>

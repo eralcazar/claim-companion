@@ -8976,6 +8976,7 @@ export type Database = {
         Args: { _feature_key: string; _user_id: string }
         Returns: Json
       }
+      can_treat_patient: { Args: { _patient: string }; Returns: boolean }
       canonical_json: { Args: { _row: Json }; Returns: string }
       check_kari_monthly_limit: { Args: { _user_id: string }; Returns: Json }
       consume_ai_tokens: {

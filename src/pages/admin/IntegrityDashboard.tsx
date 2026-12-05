@@ -20,7 +20,7 @@ export default function IntegrityDashboard() {
   const { data: keys } = useQuery({
     queryKey: ["integrity-keys"],
     queryFn: async () => {
-      const { data } = await supabase.from("integrity_keys").select("*").order("created_at", { ascending: false });
+      const { data } = await supabase.from("integrity_keys").select("*").order("activated_at", { ascending: false });
       return data ?? [];
     },
   });
@@ -166,7 +166,7 @@ export default function IntegrityDashboard() {
             <div key={k.key_id} className="flex items-center justify-between text-sm border rounded-md p-2">
               <div>
                 <div className="font-mono">{k.key_id}</div>
-                <div className="text-xs text-muted-foreground">{k.algorithm} · creado {format(new Date(k.created_at), "PP")}</div>
+                <div className="text-xs text-muted-foreground">{k.algorithm} · activa desde {format(new Date(k.activated_at), "PP")}</div>
               </div>
               <Badge variant={k.status === "active" ? "default" : "secondary"}>{k.status}</Badge>
             </div>

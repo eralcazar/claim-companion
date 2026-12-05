@@ -139,9 +139,10 @@ function ProviderCard({ p }: { p: ExternalProviderRow }) {
 }
 
 export default function AiProvidersManager() {
-  const { roles } = useAuth();
+  const { roles, loading } = useAuth();
   const { data: providers = [], isLoading } = useExternalProviders();
 
+  if (loading) return null;
   if (!roles?.includes("admin")) {
     return <Navigate to="/dashboard" replace />;
   }

@@ -29,6 +29,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [roles, setRoles] = useState<AppRole[]>([]);
   const [loading, setLoading] = useState(true);
+  // Usuario cuyos roles ya se cargaron: mientras no coincida con la sesión, la app sigue "cargando"
+  // para que las pantallas con control de rol no redirijan antes de conocer los roles.
+  const [rolesUserId, setRolesUserId] = useState<string | null>(null);
 
   const fetchRoles = async (userId: string) => {
     const { data } = await supabase
@@ -36,6 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .select("role")
       .eq("user_id", userId);
     if (data) setRoles(data.map((r) => r.role));
+    setRolesUserId(userId);
   };
 
   useEffect(() => {
@@ -70,10 +74,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSession(null);
     setUser(null);
     setRoles([]);
+    setRolesUserId(null);
   };
 
   return (
-    <AuthContext.Provider value={{ session, user, roles, loading, signOut }}>
+    <AuthContext.Provider value={{ session, user, roles, loading: loading || (!!user && rolesUserId !== user.id), signOut }}>
       {children}
     </AuthContext.Provider>
   );

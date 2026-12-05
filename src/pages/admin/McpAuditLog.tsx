@@ -91,6 +91,17 @@ export default function McpAuditLog() {
     },
   });
 
+  const rows = query.data ?? [];
+  const stats = useMemo(() => {
+    const byTool = new Map<string, number>();
+    let errors = 0;
+    for (const r of rows) {
+      byTool.set(r.tool_name, (byTool.get(r.tool_name) ?? 0) + 1);
+      if (r.status !== "ok") errors++;
+    }
+    return { total: rows.length, errors, byTool: [...byTool.entries()].sort((a, b) => b[1] - a[1]) };
+  }, [rows]);
+
   if (loading) return <p className="p-6 text-muted-foreground">Cargando...</p>;
   if (!isAdmin) {
     return (
@@ -106,16 +117,6 @@ export default function McpAuditLog() {
     );
   }
 
-  const rows = query.data ?? [];
-  const stats = useMemo(() => {
-    const byTool = new Map<string, number>();
-    let errors = 0;
-    for (const r of rows) {
-      byTool.set(r.tool_name, (byTool.get(r.tool_name) ?? 0) + 1);
-      if (r.status !== "ok") errors++;
-    }
-    return { total: rows.length, errors, byTool: [...byTool.entries()].sort((a, b) => b[1] - a[1]) };
-  }, [rows]);
 
   const download = () => {
     if (rows.length === 0) {

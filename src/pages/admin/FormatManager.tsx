@@ -33,11 +33,12 @@ import { ShareLinkDialog } from "@/components/share/ShareLinkDialog";
 import { buildWhatsAppMessage } from "@/lib/shareMessages";
 
 export default function FormatManager() {
-  const { roles } = useAuth();
+  const { roles, loading } = useAuth();
   const { data: aseguradoras } = useAseguradoras();
   const { data: formularios } = useFormularios();
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
+  if (loading) return null;
   if (!roles.includes("admin")) return <Navigate to="/" replace />;
 
   const selected = formularios?.find((f) => f.id === selectedId) ?? null;
