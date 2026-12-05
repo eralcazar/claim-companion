@@ -8,6 +8,13 @@
       "when": 1796461758468,
       "tag": "0000_tighten_reference_table_read_access",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796461947363,
+      "tag": "0001_scope_shared_catalog_reads",
+      "breakpoints": true
     }
   ]
 }
