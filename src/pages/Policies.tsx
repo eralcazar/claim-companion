@@ -16,13 +16,15 @@ import { Plus, Shield, Pencil, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import type { Database } from "@/integrations/supabase/types";
-import { ASEGURADORAS, ESTADOS_MX, TIPOS_CONTRATACION } from "@/lib/constants";
+import { ESTADOS_MX, TIPOS_CONTRATACION } from "@/lib/constants";
 import { useEffectiveUserId } from "@/contexts/ImpersonationContext";
+import { useAseguradoras } from "@/hooks/useFormatos";
+import { activeInsuranceCompanyNames, matchInsuranceCompany } from "@/lib/insuranceCompanies";
 
 type PolicyStatus = Database["public"]["Enums"]["policy_status"];
 
 const EMPTY_FORM = {
-  company: "METLIFE",
+  company: "",
   policy_number: "",
   numero_certificado: "",
   tipo_contratacion: "individual",
@@ -73,14 +75,18 @@ export default function Policies() {
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(EMPTY_FORM);
+  const { data: insurerCatalog = [], isLoading: insurersLoading, isError: insurersError, refetch: refetchInsurers } = useAseguradoras();
+  const insurerNames = activeInsuranceCompanyNames(insurerCatalog);
+  const selectedCompany = matchInsuranceCompany(form.company, insurerNames);
 
   const { data: policies, isLoading } = useQuery({
     queryKey: ["policies", effectiveUserId],
     queryFn: async () => {
+      if (!effectiveUserId) return [];
       const { data } = await supabase
         .from("insurance_policies")
         .select("*")
-        .eq("user_id", effectiveUserId!)
+        .eq("user_id", effectiveUserId)
         .order("created_at", { ascending: false });
       return data ?? [];
     },
@@ -89,9 +95,10 @@ export default function Policies() {
 
   const saveMutation = useMutation({
     mutationFn: async () => {
+      if (!effectiveUserId || !selectedCompany) throw new Error("Selecciona una aseguradora");
       const payload: any = {
-        user_id: effectiveUserId!,
-        company: form.company,
+        user_id: effectiveUserId,
+        company: selectedCompany,
         policy_number: form.policy_number,
         numero_certificado: form.numero_certificado || null,
         tipo_contratacion: form.tipo_contratacion,
@@ -169,11 +176,8 @@ export default function Policies() {
 
   const openEdit = (p: any) => {
     setEditingId(p.id);
-    // Normalizar company para que coincida con las opciones del select (mayúsculas)
-    const upperCompany = (p.company || "METLIFE").toUpperCase();
-    const matched = ASEGURADORAS.find((a) => a === upperCompany) || "METLIFE";
     setForm({
-      company: matched,
+      company: p.company || "",
       policy_number: p.policy_number,
       numero_certificado: p.numero_certificado || "",
       tipo_contratacion: p.tipo_contratacion || p.policy_type || "individual",
@@ -220,15 +224,26 @@ export default function Policies() {
   const policyFormContent = (
     <div className="space-y-4">
       <div className="space-y-2">
-        <Label>Aseguradora</Label>
-        <Select value={form.company} onValueChange={(v) => setForm({ ...form, company: v })}>
-          <SelectTrigger><SelectValue /></SelectTrigger>
+        <Label id="insurer-label">Aseguradora</Label>
+        <Select value={selectedCompany} onValueChange={(v) => setForm({ ...form, company: v })} disabled={insurersLoading || insurersError || insurerNames.length === 0}>
+          <SelectTrigger aria-labelledby="insurer-label"><SelectValue placeholder={insurersLoading ? "Cargando aseguradoras…" : "Seleccionar aseguradora"} /></SelectTrigger>
           <SelectContent>
-            {ASEGURADORAS.map((a) => (
+            {editingId && selectedCompany && !insurerNames.includes(selectedCompany) && (
+              <SelectItem value={selectedCompany} disabled>{selectedCompany} (fuera del catálogo activo)</SelectItem>
+            )}
+            {insurerNames.map((a) => (
               <SelectItem key={a} value={a}>{a}</SelectItem>
             ))}
           </SelectContent>
         </Select>
+        {insurersError ? (
+          <div role="alert" className="text-sm text-destructive">
+            No se pudo cargar el catálogo de aseguradoras.
+            <Button type="button" variant="link" size="sm" onClick={() => refetchInsurers()}>Reintentar</Button>
+          </div>
+        ) : !insurersLoading && insurerNames.length === 0 ? (
+          <p className="text-sm text-muted-foreground">No hay aseguradoras activas disponibles.</p>
+        ) : null}
       </div>
       <div className="space-y-2">
         <Label>Número de póliza</Label>
@@ -364,7 +379,7 @@ export default function Policies() {
         </div>
       </div>
 
-      <Button className="w-full" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || !form.policy_number || !form.start_date}>
+      <Button className="w-full" onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || insurersLoading || insurersError || !selectedCompany || !form.policy_number || !form.start_date}>
         {saveMutation.isPending ? "Guardando..." : editingId ? "Actualizar" : "Guardar"}
       </Button>
     </div>
