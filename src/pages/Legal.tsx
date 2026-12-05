@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ScrollText, ShieldCheck } from "lucide-react";
+import { TERMS_VERSION } from "@/lib/validators";
 
 export default function Legal() {
   const location = useLocation();
@@ -48,12 +49,13 @@ export default function Legal() {
 
             <TabsContent value="terminos" className="prose prose-sm max-w-none p-6 text-foreground">
               <h2>Términos y condiciones de uso</h2>
-              <p className="text-muted-foreground">Última actualización: abril 2026</p>
+              <p className="text-muted-foreground">Última actualización: 5 de diciembre de 2026 · Versión {TERMS_VERSION}</p>
 
               <h3>1. Aceptación</h3>
               <p>
-                Al crear una cuenta o utilizar MILI aceptas estos términos. Si no estás de
-                acuerdo, te pedimos no usar la plataforma.
+                Para continuar utilizando MILI debes aceptar expresamente esta versión desde
+                la pantalla de aceptación. También se requiere una nueva aceptación si ya habías
+                aceptado los términos de CareCentral. Si no estás de acuerdo, puedes cerrar sesión sin aceptar.
               </p>
 
               <h3>2. Descripción del servicio</h3>

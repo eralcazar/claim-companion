@@ -25,12 +25,15 @@ import { ModeOnboardingDialog } from "@/components/mili/ModeOnboardingDialog";
 import { useMiliMemory, useMiliRoleData } from "@/hooks/useMiliData";
 import { useNotificationPreferences } from "@/hooks/useNotificationPreferences";
 import { inQuietHours } from "@/lib/mili/roleConfig";
+import { TermsAcceptanceGate } from "@/components/legal/TermsAcceptanceGate";
 
 export function AppLayout() {
   return (
-    <UiModeProvider>
-      <Shell />
-    </UiModeProvider>
+    <TermsAcceptanceGate>
+      <UiModeProvider>
+        <Shell />
+      </UiModeProvider>
+    </TermsAcceptanceGate>
   );
 }
 

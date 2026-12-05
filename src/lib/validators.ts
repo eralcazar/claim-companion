@@ -24,4 +24,11 @@ export function normalizeRFC(value: string): string {
 }
 
 export const PRIVACY_VERSION = "2026-07-17";
-export const TERMS_VERSION = "2026-07-17";
+export const TERMS_VERSION = "2026-12-05";
+
+export function hasAcceptedCurrentTerms(profile: {
+  terms_version: string | null;
+  terms_accepted_at: string | null;
+} | null | undefined): boolean {
+  return profile?.terms_version === TERMS_VERSION && Boolean(profile.terms_accepted_at);
+}

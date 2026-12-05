@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Pedir aceptación explícita de los nuevos términos por el cambio a MILI y comprobar persistencia con una cuenta ficticia
+
 - [x] Presentación PDF del alcance de CareCentral con imágenes
 - [x] Retomar diagnóstico de presión de base de datos y aplicar la optimización aprobada
 - [x] Corregir selector de pólizas y comprobar catálogo con un usuario paciente

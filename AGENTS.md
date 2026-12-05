@@ -6,3 +6,4 @@
 - Assistant drafts (prescriptions, insurer reports) are never inserted into clinical tables; they open the existing form prefilled for the professional to review and save.
 - Files in private storage are opened with signed URLs or authenticated downloads, never public URLs; public URLs fail silently on private buckets.
 - Staff see patient names only through the related-patient-names database function, which returns names for existing relationships and nothing else from the profile.
+- Gate the authenticated layout on the current terms version and saved acceptance timestamp in the caller's profile; persist only after explicit confirmation so older acceptances never silently unlock a new version.
