@@ -8332,6 +8332,7 @@ export type Database = {
           email: string
           no_monthly_cap: boolean
           note: string | null
+          ocr_pages_per_month: number | null
           roles: Database["public"]["Enums"]["app_role"][]
         }
         ComputedFields: never
@@ -8344,6 +8345,7 @@ export type Database = {
           email: string
           no_monthly_cap?: boolean
           note?: string | null
+          ocr_pages_per_month?: number | null
           roles?: Database["public"]["Enums"]["app_role"][]
         }
         Update: {
@@ -8355,6 +8357,7 @@ export type Database = {
           email?: string
           no_monthly_cap?: boolean
           note?: string | null
+          ocr_pages_per_month?: number | null
           roles?: Database["public"]["Enums"]["app_role"][]
         }
         Relationships: []

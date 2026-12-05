@@ -20,3 +20,4 @@
 - [x] Chat desplegado presentándose como MILI
 - [x] Probados informe MetLife, descarga de formatos y guardado de recetas; corregido el sello de integridad que impedía guardar
 - [x] Manual de usuario en PDF, entregado y descargable desde Soporte
+- [x] Doctora: preautorizadas 500 páginas OCR/mes; probadas asignación, consumo, renovación, conservación de extras y saldo en Planes con cuenta ficticia (pendiente solo su primer ingreso real)

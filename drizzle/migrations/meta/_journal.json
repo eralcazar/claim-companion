@@ -71,6 +71,13 @@
       "when": 1796500925908,
       "tag": "0009_user_pregrants_for_invited_staff",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796501779410,
+      "tag": "0010_monthly_ocr_pregrants",
+      "breakpoints": true
     }
   ]
 }

@@ -11,3 +11,4 @@
 - The auth context reports loading until the signed-in user's roles are fetched; role-gated pages must wait for it before redirecting, or a direct page load bounces authorized users.
 - Database functions that hash or sign must include the extensions schema in their search path; a public-only path breaks every save that passes through the integrity trigger.
 - Access for a person who has not signed up yet is prepared as an admin-only pregrant row keyed by email and applied once by the signup trigger (verified-email providers only); never hardcode emails in code or policies, and a pregrant failure must never block signup.
+- Monthly OCR overrides belong to admin-only pregrants and use UTC calendar windows; synchronization must preserve consumption within a window and leave purchased extra credits intact.
