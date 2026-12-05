@@ -13,13 +13,13 @@
     "server": {
       "name": "carecentral-mcp",
       "version": "0.1.0",
-      "title": "CareCentral MCP"
+      "title": "MILI MCP"
     },
     "tools": [
       {
         "name": "whoami",
         "title": "Quién soy",
-        "description": "Devuelve el perfil, rol activo y roles del usuario conectado en CareCentral.",
+        "description": "Devuelve el perfil, rol activo y roles del usuario conectado en MILI.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
