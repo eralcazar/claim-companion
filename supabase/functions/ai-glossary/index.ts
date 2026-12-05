@@ -24,7 +24,7 @@ Reglas:
 - Solo información educativa general (definiciones, "para qué sirve", cómo funciona algo, síntomas típicos).
 - NO diagnósticas, NO recomiendes dosis, NO interpretes datos del paciente.
 - Si la pregunta parece pedir diagnóstico, dosis personalizada, o interpretación de un caso, responde exactamente:
-  "Esta pregunta requiere valoración médica personalizada. Consulta a Kari o a tu médico."
+  "Esta pregunta requiere valoración médica personalizada. Consulta a MILI o a tu médico."
 - No inventes marcas comerciales ni cifras específicas.
 - Sin markdown, sin listas largas.`;
 
@@ -68,7 +68,7 @@ Deno.serve(async (req) => {
     if (!isCacheableGeneric(question, normalized)) {
       return jsonResponse(
         {
-          error: "Esta pregunta parece incluir datos personales o un caso específico. Usa Kari en el chat.",
+          error: "Esta pregunta parece incluir datos personales o un caso específico. Usa MILI en el chat.",
           code: "not_generic",
         },
         400,

@@ -103,7 +103,7 @@ export function useKariChat() {
             payload = ctx ? await ctx.json() : null;
           } catch {}
           const code = payload?.code;
-          const errMsg = payload?.error || invokeErr.message || "Error al hablar con Kari";
+          const errMsg = payload?.error || invokeErr.message || "Error al hablar con MILI";
           if (code === "insufficient_tokens") {
             setError({ code, message: errMsg });
             toast.error("Sin tokens de IA", { description: "Compra un paquete para seguir." });
@@ -118,7 +118,7 @@ export function useKariChat() {
               description: "Tu paquete tiene un tope mensual. Espera al próximo ciclo o cambia de paquete.",
             });
           } else if (code === "rate_limited") {
-            toast.error("Kari está saturada, intenta en unos segundos.");
+            toast.error("MILI está saturada, intenta en unos segundos.");
           } else {
             toast.error(errMsg);
           }
@@ -151,7 +151,7 @@ export function useKariChat() {
         qc.invalidateQueries({ queryKey: ["kari_conversations"] });
         qc.invalidateQueries({ queryKey: ["kari_balance"] });
       } catch (e: any) {
-        toast.error(e.message ?? "Error al hablar con Kari");
+        toast.error(e.message ?? "Error al hablar con MILI");
         setMessages((prev) => prev.filter((m) => m.id !== optimisticUser.id));
       } finally {
         setSending(false);

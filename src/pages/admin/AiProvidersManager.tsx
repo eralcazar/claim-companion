@@ -168,7 +168,7 @@ export default function AiProvidersManager() {
           <p className="font-semibold text-foreground">Notas legales y de cumplimiento</p>
           <ul className="list-disc pl-4 space-y-1">
             <li>Los prompts se sanitizan (CURP, RFC, email, teléfono, direcciones, fechas, números largos) antes de salir de la app.</li>
-            <li>El kill switch global en “Uso de Kari” fuerza el fallback a Lovable AI para todas las features.</li>
+            <li>El kill switch global en “Uso de MILI” fuerza el fallback a Lovable AI para todas las features.</li>
             <li>Cada llamada a un proveedor externo se registra en <span className="font-mono">ai_provider_audit</span> con evidencia de sanitización, consentimiento y latencia.</li>
             <li>La responsabilidad contractual con Google/Mistral es del operador de CareCentral cuando se usa BYOK.</li>
           </ul>

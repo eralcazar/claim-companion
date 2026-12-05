@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import kariAvatar from "@/assets/kari-avatar.png";
+import kariAvatar from "@/assets/mili-avatar.png.asset.json";
 import { AlertTriangle } from "lucide-react";
 
 interface Props {
@@ -26,9 +26,9 @@ export function OutOfQuotaDialog({ open, onOpenChange, pagesRequired, pagesAvail
         <DialogHeader>
           <div className="flex items-center gap-3">
             <img
-              src={kariAvatar}
-              alt="Kari"
-              className="h-12 w-12 rounded-full border border-primary/30 object-cover"
+              src={kariAvatar.url}
+              alt="MILI"
+              className="h-12 w-12 rounded-2xl border border-primary/30 object-contain"
             />
             <div>
               <DialogTitle className="flex items-center gap-2">

@@ -103,7 +103,7 @@ const adminItems: Item[] = [
   { title: "Accesos Paciente↔Personal", url: "/admin/accesos-pacientes", icon: UserCheck, feature: "patient_personnel_manager" },
   { title: "Productos tienda", url: "/admin/productos", icon: Package, feature: "product_manager" },
   { title: "Paquetes / Planes", url: "/admin/planes", icon: Layers, feature: "plan_manager" },
-  { title: "Uso de Kari", url: "/admin/kari-uso", icon: Sparkles, feature: "kari_admin" },
+  { title: "Uso de MILI", url: "/admin/kari-uso", icon: Sparkles, feature: "kari_admin" },
   { title: "Proveedores IA", url: "/admin/ai-providers", icon: KeyRound, feature: "kari_admin" },
   { title: "API Keys IA", url: "/admin/api-keys", icon: KeyRound, feature: "kari_admin" },
   { title: "Dispositivos BLE", url: "/admin/ble-devices", icon: Bluetooth, feature: "admin_panel" },
@@ -435,7 +435,7 @@ export function AppSidebar() {
                 <Sparkles className="h-4 w-4 text-primary" />
                 {!collapsed && (
                   <span className="flex-1 flex items-center justify-between">
-                    <span>Pregúntale a Kari</span>
+                    <span>Pregúntale a MILI</span>
                     <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4">
                       {kariTokens >= 1000 ? `${(kariTokens / 1000).toFixed(1)}k` : kariTokens}
                     </Badge>

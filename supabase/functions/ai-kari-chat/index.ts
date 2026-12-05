@@ -20,7 +20,7 @@ const corsHeaders = {
 };
 
 // System prompt compacto (~200 tokens vs ~500 anterior). Conserva reglas de seguridad.
-const SYSTEM_PROMPT = `Eres Kari, asistente de salud de CareCentral. Español de México, cálida y clara.
+const SYSTEM_PROMPT = `Eres MILI, asistente de salud de CareCentral. Español de México, cálida y clara.
 REGLAS:
 - NO eres médico: no diagnosticas, no prescribes, no ajustas dosis.
 - Emergencia (dolor torácico intenso, disnea, pérdida de conciencia, sangrado abundante, signos de infarto/ACV, ideación suicida): responde PRIMERO con "⚠️ Esto puede ser una emergencia. Llama al 911 o acude a urgencias."
@@ -94,7 +94,7 @@ Deno.serve(async (req) => {
     const balance = balanceRow?.balance ?? 0;
     if (balance <= 0) {
       return jsonResponse(
-        { error: "Sin tokens de IA. Compra un paquete para seguir conversando con Kari.", code: "insufficient_tokens", balance: 0 },
+        { error: "Sin tokens de IA. Compra un paquete para seguir conversando con MILI.", code: "insufficient_tokens", balance: 0 },
         402,
       );
     }
@@ -189,7 +189,7 @@ Deno.serve(async (req) => {
 
       if (!aiResp.ok) {
         if (aiResp.status === 429) {
-          return jsonResponse({ error: "Kari está saturada. Intenta en unos segundos.", code: "rate_limited" }, 429);
+          return jsonResponse({ error: "MILI está saturada. Intenta en unos segundos.", code: "rate_limited" }, 429);
         }
         if (aiResp.status === 402) {
           return jsonResponse({ error: "Sin créditos del servicio de IA. Avisa al admin.", code: "ai_credits" }, 402);

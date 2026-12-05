@@ -135,7 +135,7 @@ function PolicyRow({ p }: { p: AiProviderPolicy }) {
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
           <div className="font-medium text-sm flex items-center gap-2">
-            {p.label}
+            {p.label.replace(/\bKari\b/gi, "MILI")}
             <Badge variant="outline" className="text-[10px] font-mono">{p.feature_key}</Badge>
           </div>
           {p.notes && <p className="text-xs text-muted-foreground mt-0.5">{p.notes}</p>}

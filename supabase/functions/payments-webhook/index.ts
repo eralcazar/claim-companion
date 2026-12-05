@@ -248,7 +248,7 @@ serve(async (req) => {
             await supabase.from("notifications").insert({
               user_id: userId,
               title: "Tokens de IA añadidos",
-              body: `Se acreditaron ${tokens.toLocaleString("es-MX")} tokens para chatear con Kari.`,
+              body: `Se acreditaron ${tokens.toLocaleString("es-MX")} tokens para chatear con MILI.`,
               link: "/kari",
             });
           }

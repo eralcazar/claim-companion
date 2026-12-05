@@ -29,7 +29,7 @@ import {
   Search,
   MapPin,
 } from "lucide-react";
-import kariAvatar from "@/assets/kari-avatar.png";
+import kariAvatar from "@/assets/mili-cuerpo.png.asset.json";
 
 const navLinks = [
   { id: "buscar", label: "Buscar especialistas", href: "/buscar" },
@@ -42,14 +42,14 @@ const features = [
   { icon: FileText, title: "Expediente digital familiar", desc: "Toda la información médica de tu familia centralizada." },
   { icon: BellRing, title: "Recordatorios inteligentes", desc: "Medicamentos, citas y controles a tiempo." },
   { icon: ScanLine, title: "Solicitudes con OCR", desc: "Sube facturas y CareCentral llena los formularios." },
-  { icon: Sparkles, title: "Asistente IA Kari", desc: "Tu asistente personal para dudas y trámites." },
+  { icon: Sparkles, title: "Asistente IA MILI", desc: "Tu asistente personal para dudas y trámites." },
 ];
 
 const patientBenefits = [
   "Expediente digital de toda la familia",
   "Recordatorios de medicamentos y citas",
   "Captura de recetas y estudios con OCR",
-  "Asistente Kari para resolver dudas",
+  "Asistente MILI para resolver dudas",
   "Indicadores: presión, glucosa, oxigenación, temperatura",
 ];
 
@@ -62,7 +62,7 @@ const brokerBenefits = [
 
 const steps = [
   { n: "1", title: "Regístrate gratis", desc: "Crea tu cuenta con Google o Apple en segundos." },
-  { n: "2", title: "Conecta tu información", desc: "Sube pólizas, recetas y estudios. Kari los organiza por ti." },
+  { n: "2", title: "Conecta tu información", desc: "Sube pólizas, recetas y estudios. MILI los organiza por ti." },
   { n: "3", title: "Gestiona tu salud", desc: "Recordatorios, solicitudes y expediente, todo en un solo lugar." },
 ];
 
@@ -200,7 +200,7 @@ export default function Landing() {
             </h1>
             <p className="mt-4 text-base text-muted-foreground sm:text-lg">
               CareCentral reúne tu expediente digital, recordatorios, pólizas y solicitudes médicas.
-              Con Kari, tu asistente IA, todo es más simple.
+              Con MILI, tu asistente IA, todo es más simple.
             </p>
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
               <Button asChild size="lg" className="h-12 w-full rounded-2xl px-6 text-base shadow-lg sm:w-auto">
@@ -256,15 +256,14 @@ export default function Landing() {
             </div>
           </div>
 
-          <div className="relative mx-auto h-56 w-52 sm:h-96 sm:w-80 lg:h-[28rem] lg:w-96 animate-fade-in">
+          <div className="relative mx-auto w-44 sm:w-64 lg:w-72 animate-fade-in">
             <img
-              src={kariAvatar}
-              alt="Kari, tu asistente médica de CareCentral"
-              className="mx-auto h-full w-auto object-contain drop-shadow-2xl"
+              src={kariAvatar.url}
+              alt="MILI, tu asistente médica de CareCentral"
+              className="block aspect-[700/1043] w-full rounded-2xl border border-border object-contain shadow-xl"
             />
-            <div className="absolute right-0 top-6 z-10 rounded-2xl rounded-bl-sm bg-foreground px-3.5 py-2 text-xs font-medium text-background shadow-xl">
-              ¡Hola! Soy Kari 👋
-              <span className="absolute -left-1 bottom-2 h-3 w-3 rotate-45 bg-foreground" />
+            <div className="mt-2 rounded-xl bg-foreground px-3.5 py-2 text-center text-xs font-medium text-background shadow-xl">
+              ¡Hola! Soy MILI 👋
             </div>
           </div>
         </div>

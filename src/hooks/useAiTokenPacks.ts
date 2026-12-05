@@ -43,7 +43,7 @@ export function useUpsertAiTokenPack() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["ai_token_packs"] });
-      toast.success("Paquete Kari guardado");
+      toast.success("Paquete MILI guardado");
     },
     onError: (e: any) => toast.error(e.message),
   });
@@ -111,7 +111,7 @@ export function useSetKariActiveModel() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["ai_settings", "kari_active_model"] });
-      toast.success("Modelo de Kari actualizado");
+      toast.success("Modelo de MILI actualizado");
     },
     onError: (e: any) => toast.error(e.message),
   });
@@ -131,7 +131,7 @@ export function useAdminGrantAiTokens() {
     onSuccess: (_data, vars) => {
       qc.invalidateQueries({ queryKey: ["users_with_roles"] });
       qc.invalidateQueries({ queryKey: ["kari_balance", vars.user_id] });
-      toast.success("Tokens de Kari acreditados");
+      toast.success("Tokens de MILI acreditados");
     },
     onError: (e: any) => toast.error(e.message ?? "No se pudo acreditar tokens"),
   });

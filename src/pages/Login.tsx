@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { CareCentralLogo } from "@/components/brand/CareCentralLogo";
 import { ShieldCheck, Sparkles, ScanLine } from "lucide-react";
-import kariAvatar from "@/assets/kari-avatar.png";
+import kariAvatar from "@/assets/mili-cuerpo.png.asset.json";
 
 export default function Login() {
   const { user, loading } = useAuth();
@@ -54,7 +54,7 @@ export default function Login() {
 
       <div className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center gap-8 px-4 py-8 lg:flex-row lg:gap-12 lg:py-16">
         {/* Columna izquierda: Kari + beneficios */}
-        <div className="relative flex flex-1 flex-col items-center text-center lg:items-start lg:text-left animate-fade-in min-h-[36rem] lg:min-h-[40rem] w-full">
+        <div className="relative flex flex-1 flex-col items-center text-center lg:items-start lg:text-left animate-fade-in  w-full">
           {/* Header: logo + tagline */}
           <div className="relative z-20 mb-4 flex flex-col items-center lg:items-start animate-in fade-in zoom-in-95 duration-700">
             <div
@@ -71,47 +71,16 @@ export default function Login() {
             </p>
           </div>
 
-          {/* Wrapper de Kari: piernas detrás (blur) + torso recortado a la cintura */}
-          <div className="relative z-10 mt-2 h-72 w-64 sm:h-80 sm:w-72 lg:h-96 lg:w-80 self-center lg:self-start">
-            {/* Capa 0: piernas como silueta de fondo (mitad inferior, blur) */}
+          {/* MILI de cuerpo completo, sin máscaras ni recortes */}
+          <div className="relative z-10 mt-2 w-48 sm:w-56 lg:w-64 self-center lg:self-start">
             <img
-              src={kariAvatar}
-              alt=""
-              aria-hidden
-              className="pointer-events-none absolute inset-0 mx-auto h-full w-auto object-contain opacity-25 blur-[6px]"
-              style={{
-                maskImage:
-                  "linear-gradient(to top, black 0%, black 30%, transparent 55%)",
-                WebkitMaskImage:
-                  "linear-gradient(to top, black 0%, black 30%, transparent 55%)",
-              }}
+              src={kariAvatar.url}
+              alt="MILI, tu asistente de salud de CareCentral"
+              className="block aspect-[700/1043] w-full rounded-2xl border border-border object-contain shadow-xl"
+              loading="eager"
             />
-
-            {/* Capa 2: Kari nítida — solo cabeza y torso hasta la cintura (~55% superior) */}
-            <div
-              className="absolute inset-0 overflow-hidden"
-              style={{
-                maskImage:
-                  "linear-gradient(to bottom, black 0%, black 50%, transparent 62%)",
-                WebkitMaskImage:
-                  "linear-gradient(to bottom, black 0%, black 50%, transparent 62%)",
-              }}
-            >
-              <img
-                src={kariAvatar}
-                alt="Kari, tu asistente médica de CareCentral"
-                className="mx-auto h-full w-auto object-contain drop-shadow-2xl"
-                loading="eager"
-              />
-            </div>
-
-            {/* Capa 3: Burbuja de chat a la altura de la cabeza */}
-            <div className="absolute right-0 top-4 sm:right-2 sm:top-6 lg:right-0 lg:top-8 z-20 animate-fade-in">
-              <div className="relative rounded-2xl rounded-bl-sm bg-foreground px-3.5 py-2 text-xs font-medium text-background shadow-xl">
-                ¡Hola! Soy Kari 👋
-                {/* Cola de la burbuja apuntando a Kari */}
-                <span className="absolute -left-1 bottom-2 h-3 w-3 rotate-45 bg-foreground" />
-              </div>
+            <div className="mt-2 rounded-xl bg-foreground px-3 py-2 text-center text-xs font-medium text-background shadow-lg">
+              ¡Hola! Soy MILI 👋
             </div>
           </div>
 

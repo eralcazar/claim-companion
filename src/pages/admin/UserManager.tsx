@@ -185,7 +185,7 @@ export default function UserManager() {
                     <TableHead key={r} className="text-center w-20">{ROLE_LABEL[r]}</TableHead>
                   ))}
                   <TableHead className="text-center w-28">Escaneos OCR</TableHead>
-                  <TableHead className="text-center w-28">Tokens Kari</TableHead>
+                  <TableHead className="text-center w-28">Tokens MILI</TableHead>
                   <TableHead>Email</TableHead>
                   <TableHead className="w-12 text-right">Acciones</TableHead>
                 </TableRow>

@@ -563,7 +563,7 @@ export async function pruneHistory(
   const toSummarize = history.slice(0, history.length - window);
   const keep = history.slice(-window);
   const joined = toSummarize
-    .map((m) => `${m.role === "user" ? "Usuario" : "Kari"}: ${truncateText(m.content, 400)}`)
+    .map((m) => `${m.role === "user" ? "Usuario" : "MILI"}: ${truncateText(m.content, 400)}`)
     .join("\n");
   const sum = await callGateway(
     apiKey,

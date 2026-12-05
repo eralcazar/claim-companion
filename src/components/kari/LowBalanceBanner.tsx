@@ -54,7 +54,7 @@ export function LowBalanceBanner({ monthlyLimit, className }: Props) {
         <AlertTriangle className="h-4 w-4 text-destructive shrink-0" />
         <div className="flex-1">
           <div className="font-medium text-destructive">Sin tokens de IA</div>
-          <p className="text-xs text-muted-foreground">Compra un paquete para seguir hablando con Kari.</p>
+          <p className="text-xs text-muted-foreground">Compra un paquete para seguir hablando con MILI.</p>
         </div>
         <Button asChild size="sm">
           <Link to="/kari/tokens">
@@ -76,7 +76,7 @@ export function LowBalanceBanner({ monthlyLimit, className }: Props) {
       <Sparkles className="h-4 w-4 text-warning shrink-0" />
       <div className="flex-1">
         <div className="font-medium">Te quedan {balance.toLocaleString("es-MX")} tokens</div>
-        <p className="text-xs text-muted-foreground">Considera comprar más para no quedarte sin Kari.</p>
+        <p className="text-xs text-muted-foreground">Considera comprar más para no quedarte sin MILI.</p>
       </div>
       <Button asChild size="sm" variant="outline">
         <Link to="/kari/tokens">

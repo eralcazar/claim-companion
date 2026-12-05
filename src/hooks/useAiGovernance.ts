@@ -4,7 +4,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "@/hooks/use-toast";
 
 export const AI_FEATURES = [
-  { key: "kari_chat", label: "Kari (chat clínico)" },
+  { key: "kari_chat", label: "MILI (chat clínico)" },
   { key: "activity_coach", label: "Coach de actividad" },
   { key: "glossary", label: "Glosario educativo" },
   { key: "ocr_estudios", label: "OCR de estudios" },

@@ -41,10 +41,10 @@ export default function KariTokens() {
             <Link to="/kari"><ArrowLeft className="h-4 w-4 mr-1" />Volver al chat</Link>
           </Button>
           <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Sparkles className="h-6 w-6 text-primary" />Tokens de IA para Kari
+            <Sparkles className="h-6 w-6 text-primary" />Tokens de IA para MILI
           </h1>
           <p className="text-sm text-muted-foreground">
-            Compra tokens para conversar con Kari. Los tokens no caducan y se acumulan.
+            Compra tokens para conversar con MILI. Los tokens no caducan y se acumulan.
           </p>
         </div>
         <Badge variant="secondary" className="gap-1 text-base py-1 px-3">

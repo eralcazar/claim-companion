@@ -56,7 +56,7 @@ serve(async (req) => {
     if (!productId) {
       const created = await stripe.products.create({
         name: pack.nombre,
-        description: pack.descripcion || `Paquete de ${pack.tokens} tokens de Kari (IA)`,
+        description: pack.descripcion || `Paquete de ${pack.tokens} tokens de MILI (IA)`,
         metadata: {
           pack_id: pack.id,
           lovable_external_id: pack.id,

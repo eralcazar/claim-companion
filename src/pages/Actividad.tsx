@@ -69,7 +69,7 @@ export default function Actividad() {
             Monitorea tus pasos, entrena con planes personalizados y recibe sugerencias de IA.
           </p>
         </div>
-        <Badge variant="secondary">Tokens Kari: {kari?.balance ?? 0}</Badge>
+        <Badge variant="secondary">Tokens MILI: {kari?.balance ?? 0}</Badge>
       </header>
 
       <Tabs defaultValue="hoy">
@@ -220,9 +220,9 @@ export default function Actividad() {
             </CardHeader>
             <CardContent className="space-y-3">
               <p className="text-sm text-muted-foreground">
-                Kari analiza tus últimos 14 días (pasos, frecuencia cardiaca, SpO₂, presión y
+                MILI analiza tus últimos 14 días (pasos, frecuencia cardiaca, SpO₂, presión y
                 condiciones activas) y sugiere recomendaciones y un plan de entrenamiento
-                personalizado. Consume tokens Kari.
+                personalizado. Consume tokens MILI.
               </p>
               <Button
                 onClick={() => generate.mutate()}
@@ -237,7 +237,7 @@ export default function Actividad() {
               </Button>
               {(kari?.balance ?? 0) <= 0 && (
                 <p className="text-xs text-destructive">
-                  Sin tokens Kari. Compra un paquete para continuar.
+                  Sin tokens MILI. Compra un paquete para continuar.
                 </p>
               )}
             </CardContent>

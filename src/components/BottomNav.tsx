@@ -1,7 +1,7 @@
 import { Home, FolderOpen, Calendar, User } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import kariAvatar from "@/assets/kari-avatar.png";
+import kariAvatar from "@/assets/mili-avatar.png.asset.json";
 
 const sideTabs = [
   { to: "/dashboard", icon: Home, label: "Inicio", end: true },
@@ -32,25 +32,25 @@ export function BottomNav() {
               isActive ? "text-primary" : "text-sidebar-foreground/80",
             )
           }
-          aria-label="Pregúntale a Kari"
+          aria-label="Pregúntale a MILI"
         >
           <span
-            className="rounded-full p-[3px] shadow-lg"
+            className="rounded-2xl p-[3px] shadow-lg"
             style={{
               background: "var(--gradient-brand)",
               boxShadow: "0 6px 20px -4px hsl(var(--primary) / 0.55)",
             }}
           >
-            <span className="block rounded-full bg-sidebar p-[2px]">
+            <span className="block rounded-2xl bg-sidebar p-[2px]">
               <img
-                src={kariAvatar}
+                src={kariAvatar.url}
                 alt=""
-                className="h-14 w-14 rounded-full object-cover"
+                className="h-14 w-14 rounded-2xl object-contain"
                 style={{ objectPosition: "center top" }}
               />
             </span>
           </span>
-          <span>Kari</span>
+          <span>MILI</span>
         </NavLink>
 
         {/* Tabs derecha */}

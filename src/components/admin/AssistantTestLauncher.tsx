@@ -10,7 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 type Result = { fn: string; ok: boolean; ms: number; snippet: string };
 
 const ASSISTANTS: { fn: string; label: string; payload: (q: string) => Record<string, unknown> }[] = [
-  { fn: "ai-kari-chat", label: "Kari (chat médico)", payload: (q) => ({ message: q }) },
+  { fn: "ai-kari-chat", label: "MILI (chat médico)", payload: (q) => ({ message: q }) },
   { fn: "ai-glossary", label: "Glosario médico", payload: (q) => ({ question: q }) },
   { fn: "ai-nutrition-suggest", label: "Sugerencia nutricional", payload: (q) => ({ goal: q, restrictions: "" }) },
 ];
@@ -33,11 +33,11 @@ export function AssistantTestLauncher() {
         (data as any)?.content ??
         JSON.stringify(data).slice(0, 200);
       setResults((r) => [{ fn, ok: true, ms, snippet: String(snippet).slice(0, 200) }, ...r].slice(0, 20));
-      toast.success(`${fn}: ${ms}ms`);
+      toast.success(`${ASSISTANTS.find((a) => a.fn === fn)?.label ?? fn}: ${ms}ms`);
     } catch (e: any) {
       const ms = Math.round(performance.now() - t0);
       setResults((r) => [{ fn, ok: false, ms, snippet: e?.message ?? "Error" }, ...r].slice(0, 20));
-      toast.error(`${fn}: ${e?.message ?? "Error"}`);
+      toast.error(`${ASSISTANTS.find((a) => a.fn === fn)?.label ?? fn}: ${e?.message ?? "Error"}`);
     } finally {
       setBusy(null);
     }
@@ -86,7 +86,7 @@ export function AssistantTestLauncher() {
                 <span className={`font-mono shrink-0 ${r.ok ? "text-green-600" : "text-destructive"}`}>
                   {r.ok ? "✓" : "✗"} {r.ms}ms
                 </span>
-                <span className="font-medium shrink-0">{r.fn}:</span>
+                <span className="font-medium shrink-0">{ASSISTANTS.find((a) => a.fn === r.fn)?.label ?? r.fn}:</span>
                 <span className="text-muted-foreground truncate">{r.snippet}</span>
               </div>
             ))}

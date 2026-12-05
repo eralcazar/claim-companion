@@ -70,7 +70,7 @@ export default function PlanManager() {
   const featuresForPlan = (planId: string) => new Set(features.filter((f) => f.plan_id === planId).map((f) => f.feature_key));
 
   return (
-    <div className="space-y-4 max-w-6xl mx-auto">
+    <div className="w-full min-w-0 space-y-4 max-w-6xl mx-auto">
       <div className="flex items-center justify-between gap-2">
         <h1 className="font-heading text-2xl font-bold flex items-center gap-2">
           <Layers className="h-6 w-6 text-primary" />Planes y paquetes
@@ -78,10 +78,10 @@ export default function PlanManager() {
       </div>
 
       <Tabs defaultValue="planes" className="w-full">
-        <TabsList>
+        <TabsList className="h-auto w-full flex-wrap justify-start">
           <TabsTrigger value="planes"><Layers className="h-4 w-4 mr-1" />Suscripciones</TabsTrigger>
           <TabsTrigger value="ocr"><ScanLine className="h-4 w-4 mr-1" />Paquetes OCR</TabsTrigger>
-          <TabsTrigger value="kari"><Sparkles className="h-4 w-4 mr-1" />Paquetes Kari (IA)</TabsTrigger>
+          <TabsTrigger value="kari"><Sparkles className="h-4 w-4 mr-1" />Paquetes MILI (IA)</TabsTrigger>
         </TabsList>
 
         <TabsContent value="planes" className="space-y-4">
@@ -197,7 +197,7 @@ export default function PlanManager() {
         <TabsContent value="kari" className="space-y-4">
           <div className="flex justify-end">
             <Button onClick={() => { setAiPackEditing({ nombre: "", descripcion: "", tokens: 10000, precio_centavos: 0, moneda: "mxn", activo: true, orden: aiPacks.length }); setAiPackOpen(true); }}>
-              <Plus className="h-4 w-4 mr-1" />Nuevo paquete Kari
+              <Plus className="h-4 w-4 mr-1" />Nuevo paquete MILI
             </Button>
           </div>
           <Card>
@@ -237,7 +237,7 @@ export default function PlanManager() {
                       </TableRow>
                     ))}
                     {aiPacks.length === 0 && (
-                      <TableRow><TableCell colSpan={6} className="text-center text-muted-foreground p-8">Sin paquetes de Kari. Creá el primero.</TableCell></TableRow>
+                      <TableRow><TableCell colSpan={6} className="text-center text-muted-foreground p-8">Sin paquetes de MILI. Creá el primero.</TableCell></TableRow>
                     )}
                   </TableBody>
                 </Table>
@@ -335,7 +335,7 @@ export default function PlanManager() {
 
       <Dialog open={aiPackOpen} onOpenChange={setAiPackOpen}>
         <DialogContent className="max-w-lg">
-          <DialogHeader><DialogTitle>{aiPackEditing?.id ? "Editar" : "Nuevo"} paquete de Kari (IA)</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{aiPackEditing?.id ? "Editar" : "Nuevo"} paquete de MILI (IA)</DialogTitle></DialogHeader>
           {aiPackEditing && (
             <div className="space-y-3">
               <div><Label>Nombre</Label><Input value={aiPackEditing.nombre || ""} onChange={(e) => setAiPackEditing({ ...aiPackEditing, nombre: e.target.value })} /></div>

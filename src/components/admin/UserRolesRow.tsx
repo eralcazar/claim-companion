@@ -314,7 +314,7 @@ export function UserRolesRow({
             variant="ghost"
             size="icon"
             className="h-8 w-8 text-accent hover:bg-accent/10"
-            aria-label={`Regalar tokens de Kari a ${user.full_name}`}
+            aria-label={`Regalar tokens de MILI a ${user.full_name}`}
             onClick={() => setGrantTokensOpen(true)}
           >
             <Sparkles className="h-4 w-4" />
@@ -397,7 +397,7 @@ export function UserRolesRow({
         <Dialog open={grantTokensOpen} onOpenChange={setGrantTokensOpen}>
           <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle>Regalar tokens de Kari</DialogTitle>
+              <DialogTitle>Regalar tokens de MILI</DialogTitle>
               <DialogDescription>
                 Se sumarán al saldo de IA de <strong>{user.full_name}</strong>. Saldo actual:{" "}
                 <strong>{kariBalance.toLocaleString("es-MX")}</strong> tokens.
@@ -426,7 +426,7 @@ export function UserRolesRow({
                 ))}
               </div>
               <p className="text-xs text-muted-foreground">
-                Referencia: ~200 tokens por mensaje corto de Kari.
+                Referencia: ~200 tokens por mensaje corto de MILI.
               </p>
             </div>
             <DialogFooter>

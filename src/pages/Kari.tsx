@@ -12,7 +12,7 @@ import { useKariChat, useKariConversations, useDeleteKariConversation } from "@/
 import { useKariBalance } from "@/hooks/useKariTokens";
 import { LowBalanceBanner } from "@/components/kari/LowBalanceBanner";
 import { cn } from "@/lib/utils";
-import kariAvatar from "@/assets/kari-avatar.png";
+import kariAvatar from "@/assets/mili-avatar.png.asset.json";
 import { formatDistanceToNow } from "date-fns";
 import { es } from "date-fns/locale";
 import {
@@ -56,13 +56,13 @@ export default function Kari() {
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-3">
           <img
-            src={kariAvatar}
-            alt="Kari"
-            className="h-20 w-20 rounded-full object-cover ring-2 ring-primary/30"
+            src={kariAvatar.url}
+            alt="MILI"
+            className="h-20 w-20 rounded-2xl object-contain ring-2 ring-primary/30"
             style={{ objectPosition: "center top" }}
           />
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">Kari</h1>
+            <h1 className="text-2xl font-bold flex items-center gap-2">MILI</h1>
             <p className="text-sm text-muted-foreground">Asistente de salud con IA · No sustituye consulta médica</p>
           </div>
         </div>
@@ -81,8 +81,8 @@ export default function Kari() {
 
       <LowBalanceBanner monthlyLimit={monthlyLimit} />
 
-      <div className="grid md:grid-cols-[260px_1fr] gap-4">
-        <Card className="h-fit">
+      <div className="grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)] gap-4">
+        <Card className="h-fit min-w-0">
           <CardContent className="p-3 space-y-2">
             <Button onClick={newConversation} variant="default" size="sm" className="w-full">
               <Plus className="h-4 w-4 mr-1" />Nueva conversación
@@ -142,20 +142,20 @@ export default function Kari() {
           </CardContent>
         </Card>
 
-        <Card className="flex flex-col h-[70vh]">
+        <Card className="flex min-w-0 flex-col h-[70vh]">
           <CardContent className="flex-1 overflow-y-auto p-4 space-y-3">
             {messages.length === 0 && (
               <div className="flex items-start gap-2">
-                <img src={kariAvatar} alt="" className="h-8 w-8 rounded-full object-cover" />
+                <img src={kariAvatar.url} alt="" className="h-8 w-8 rounded-2xl object-contain" />
                 <div className="bg-muted rounded-2xl rounded-tl-sm px-3 py-2 text-sm">
-                  Hola, soy <strong>Kari</strong>. ¿Cómo te puedo ayudar hoy con tu salud?
+                  Hola, soy <strong>MILI</strong>. ¿Cómo te puedo ayudar hoy con tu salud?
                 </div>
               </div>
             )}
             {messages.map((m) => (
               <div key={m.id} className={cn("flex items-start gap-2", m.role === "user" && "flex-row-reverse")}>
                 {m.role === "assistant" && (
-                  <img src={kariAvatar} alt="" className="h-7 w-7 rounded-full object-cover flex-shrink-0" />
+                  <img src={kariAvatar.url} alt="" className="h-7 w-7 rounded-2xl object-contain flex-shrink-0" />
                 )}
                 <div
                   className={cn(
@@ -175,7 +175,7 @@ export default function Kari() {
             ))}
             {sending && (
               <div className="flex items-start gap-2">
-                <img src={kariAvatar} alt="" className="h-7 w-7 rounded-full object-cover" />
+                <img src={kariAvatar.url} alt="" className="h-7 w-7 rounded-2xl object-contain" />
                 <div className="bg-muted rounded-2xl rounded-tl-sm px-3 py-2 text-sm flex items-center gap-2">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />Pensando…
                 </div>
@@ -197,7 +197,7 @@ export default function Kari() {
               <Input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder={noTokens ? "Compra tokens para chatear…" : "Pregúntale a Kari…"}
+                placeholder={noTokens ? "Compra tokens para chatear…" : "Pregúntale a MILI…"}
                 disabled={sending || noTokens}
                 maxLength={4000}
               />

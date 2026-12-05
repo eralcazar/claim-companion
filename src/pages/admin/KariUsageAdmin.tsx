@@ -77,7 +77,7 @@ export default function KariUsageAdmin() {
     <div className="container max-w-7xl py-6 space-y-6">
       <div>
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Sparkles className="h-6 w-6 text-primary" />Uso de Kari
+          <Sparkles className="h-6 w-6 text-primary" />Uso de MILI
         </h1>
         <p className="text-sm text-muted-foreground">Consumo, costo, margen y límites por usuario.</p>
       </div>
@@ -106,7 +106,7 @@ export default function KariUsageAdmin() {
           </div>
           <div className="grid md:grid-cols-2 gap-3 items-end">
             <div>
-              <Label className="text-xs">Modelo usado por Kari</Label>
+              <Label className="text-xs">Modelo usado por MILI</Label>
               <Select
                 value={activeModel}
                 onValueChange={(v) => setModel.mutate(v)}
@@ -126,7 +126,7 @@ export default function KariUsageAdmin() {
               <div className="text-xs text-muted-foreground space-y-0.5">
                 <div><span className="font-medium text-foreground">Costo input:</span> {modelMeta.inputMicros} µUSD/token (~${(modelMeta.inputMicros / 1_000_000 * 1000).toFixed(4)} USD/1k)</div>
                 <div><span className="font-medium text-foreground">Costo output:</span> {modelMeta.outputMicros} µUSD/token (~${(modelMeta.outputMicros / 1_000_000 * 1000).toFixed(4)} USD/1k)</div>
-                <p>El cambio aplica al siguiente mensaje enviado a Kari.</p>
+                <p>El cambio aplica al siguiente mensaje enviado a MILI.</p>
               </div>
             )}
           </div>
