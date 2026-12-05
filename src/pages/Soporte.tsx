@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { LifeBuoy, Mail, MessageCircle, Clock, BookOpen } from "lucide-react";
+import { LifeBuoy, Mail, MessageCircle, Clock, BookOpen, Download, ExternalLink } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
@@ -14,6 +14,8 @@ const CANALES = [
   { icon: Mail, label: "Email", value: "soporte@carecentral.live", href: "mailto:soporte@carecentral.live" },
   { icon: MessageCircle, label: "WhatsApp", value: "+52 55 0000 0000", href: "https://wa.me/525500000000" },
 ];
+
+const MANUAL_URL = "/downloads/Manual_de_Usuario_MILI.pdf";
 
 const SLA = [
   { plan: "Gratuito", tiempo: "48 h hábiles", tone: "outline" },
@@ -54,6 +56,32 @@ export default function Soporte() {
         </h1>
         <p className="text-sm text-muted-foreground">Atención 100 % en español · horario: L-V 9:00-19:00 CDMX</p>
       </header>
+
+      <Card className="border-primary/40 bg-primary/5">
+        <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <BookOpen className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
+            <div>
+              <h2 className="font-heading font-semibold">Manual de usuario de MILI</h2>
+              <p className="text-sm text-muted-foreground">
+                Guía paso a paso con capturas: primeros pasos, los dos modos, MILI, tu salud, seguros y herramientas para profesionales. PDF · 16 páginas.
+              </p>
+            </div>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <Button asChild variant="outline">
+              <a href={MANUAL_URL} target="_blank" rel="noreferrer">
+                <ExternalLink className="h-4 w-4" aria-hidden="true" /> Abrir
+              </a>
+            </Button>
+            <Button asChild>
+              <a href={MANUAL_URL} download="Manual_de_Usuario_MILI.pdf">
+                <Download className="h-4 w-4" aria-hidden="true" /> Descargar
+              </a>
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
 
       <div className="grid gap-4 md:grid-cols-2">
         {CANALES.map((c) => (

@@ -19,3 +19,4 @@
 - [x] Médicos solo crean citas, recetas y órdenes de estudio para pacientes con relación autorizada (probado con cuentas ficticias)
 - [x] Chat desplegado presentándose como MILI
 - [x] Probados informe MetLife, descarga de formatos y guardado de recetas; corregido el sello de integridad que impedía guardar
+- [x] Manual de usuario en PDF, entregado y descargable desde Soporte
