@@ -64,6 +64,13 @@
       "when": 1796489485246,
       "tag": "0008_fix_kari_usage_daily_ambiguous",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796500925908,
+      "tag": "0009_user_pregrants_for_invited_staff",
+      "breakpoints": true
     }
   ]
 }

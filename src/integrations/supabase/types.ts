@@ -8322,6 +8322,43 @@ export type Database = {
         }
         Relationships: []
       }
+      user_pregrants: {
+        Row: {
+          ai_tokens: number
+          applied_at: string | null
+          applied_user_id: string | null
+          created_at: string
+          created_by: string | null
+          email: string
+          no_monthly_cap: boolean
+          note: string | null
+          roles: Database["public"]["Enums"]["app_role"][]
+        }
+        ComputedFields: never
+        Insert: {
+          ai_tokens?: number
+          applied_at?: string | null
+          applied_user_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          email: string
+          no_monthly_cap?: boolean
+          note?: string | null
+          roles?: Database["public"]["Enums"]["app_role"][]
+        }
+        Update: {
+          ai_tokens?: number
+          applied_at?: string | null
+          applied_user_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          email?: string
+          no_monthly_cap?: boolean
+          note?: string | null
+          roles?: Database["public"]["Enums"]["app_role"][]
+        }
+        Relationships: []
+      }
       user_push_tokens: {
         Row: {
           created_at: string
@@ -8966,6 +9003,10 @@ export type Database = {
       }
       add_ocr_credits: {
         Args: { _pages: number; _source?: string; _user_id: string }
+        Returns: undefined
+      }
+      apply_user_pregrant: {
+        Args: { _email: string; _user_id: string }
         Returns: undefined
       }
       assign_free_plan: {
