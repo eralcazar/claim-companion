@@ -15,6 +15,13 @@
       "when": 1796461947363,
       "tag": "0001_scope_shared_catalog_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796462637620,
+      "tag": "0002_scope_reads_aseguradoras_coverage_especialidades",
+      "breakpoints": true
     }
   ]
 }
