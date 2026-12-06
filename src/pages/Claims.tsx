@@ -24,6 +24,7 @@ import type { FormCoordinatesKey } from "@/lib/formCoordinates";
 import { runClaimPipeline } from "@/lib/claimPipeline";
 import { RefreshCw, AlertTriangle } from "lucide-react";
 import { useEffectiveUserId } from "@/contexts/ImpersonationContext";
+import { PdfAutofillDialog } from "@/components/claims/PdfAutofillDialog";
 
 function claimToFormData(claim: any): ClaimFormData {
   const fd = claim.form_data || {};
@@ -94,6 +95,8 @@ export default function Claims() {
   const effectiveUserId = useEffectiveUserId(user?.id);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const [pdfOpen, setPdfOpen] = useState(false);
+  const [pdfClaim, setPdfClaim] = useState<Record<string, any> | null>(null);
 
   const { data: claims, isLoading } = useQuery({
     queryKey: ["claims", effectiveUserId],
@@ -160,8 +163,8 @@ export default function Claims() {
     const insurer = (pol.company || "").toUpperCase();
     // El reclamo legacy no tiene tramite_type explícito;
     // mapear claim_type → tramite del nuevo sistema.
-    const tramite: TramiteType =
-      claim.claim_type === "reembolso" ? "reembolso" : "prog_cirugia";
+    const tramite =
+      claim.claim_type === "reembolso" ? "reembolso" : "programacion_servicios";
     const formKey = getFormKey(insurer, tramite) as FormCoordinatesKey | null;
 
     if (!formKey) {
@@ -307,6 +310,10 @@ export default function Claims() {
         </Button>
       </div>
 
+      <Button variant="outline" onClick={() => { setPdfClaim(null); setPdfOpen(true); }}><FileDown className="mr-2 h-4 w-4" />Preparar formato oficial</Button>
+      <PdfAutofillDialog open={pdfOpen} onClose={() => setPdfOpen(false)} policyId={pdfClaim?.policy_id}
+        formatId={pdfClaim ? (pdfClaim.claim_type === "reembolso" ? "reembolso" : "programacion_servicios") : undefined}
+        data={pdfClaim ? { ...pdfClaim.form_data, ...pdfClaim } : undefined} />
       <Tabs defaultValue="claims" className="w-full">
         <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="claims">Solicitudes {claims?.length ? `(${claims.length})` : ""}</TabsTrigger>
@@ -351,7 +358,7 @@ export default function Claims() {
                     <Button variant="outline" size="sm" onClick={() => navigate(`/reclamos/editar/${claim.id}`)}>
                       <Pencil className="h-3 w-3 mr-1" /> Editar
                     </Button>
-                    <Button variant="outline" size="sm" onClick={() => handleDownloadOriginalPDF(claim)}>
+                    <Button variant="outline" size="sm" onClick={() => { setPdfClaim(claim); setPdfOpen(true); }}>
                       <FileDown className="h-3 w-3 mr-1" /> Formato
                     </Button>
                     <ShareClaimButton claimId={claim.id} title={(claim as any).insurance_policies?.company} />

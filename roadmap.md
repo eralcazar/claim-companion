@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Autollenado revisable en Solicitudes, Formatos y chats MILI; verificados reembolso MetLife, informe y consentimiento con cuenta ficticia, facturas y descargas; asociaciones inciertas quedan para revisión manual
+- [ ] Habilitar solicitud MetLife versión 12 — falta el PDF original editable; el mapa está integrado, pero la plantilla no está en el almacén
+
 - [x] Pedir aceptación explícita de los nuevos términos por el cambio a MILI y comprobar persistencia con una cuenta ficticia
 
 - [x] Presentación PDF del alcance de CareCentral con imágenes

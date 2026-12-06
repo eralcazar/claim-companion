@@ -10,6 +10,7 @@ import { Download, FileText } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { getAvailableFormats } from "@/components/claims/forms/registry";
+import { PdfAutofillDialog } from "@/components/claims/PdfAutofillDialog";
 
 function normalizeInsurerFolder(insurer: string): string {
   return (insurer || "").toUpperCase();
@@ -35,16 +36,19 @@ async function downloadFile(path: string, fileName: string) {
 export default function Formats() {
   const { user } = useAuth();
   const [selectedPolicyId, setSelectedPolicyId] = useState("");
+  const [prefill, setPrefill] = useState<string | null>(null);
 
   const { data: policies, isLoading } = useQuery({
     queryKey: ["policies-active", user?.id],
     queryFn: async () => {
-      const { data } = await supabase
+      if (!user) return [];
+      const { data, error } = await supabase
         .from("insurance_policies")
         .select("*")
-        .eq("user_id", user!.id)
+        .eq("user_id", user.id)
         .eq("status", "activa")
         .order("company");
+      if (error) throw error;
       return data ?? [];
     },
     enabled: !!user,
@@ -110,25 +114,29 @@ export default function Formats() {
               return (
                 <div
                   key={f.id}
-                  className="flex items-center justify-between p-3 border rounded-lg hover:bg-muted/50 transition-colors"
+                  className="flex flex-wrap items-center justify-between gap-3 p-3 border rounded-lg hover:bg-muted/50 transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <FileText className="h-5 w-5 text-primary shrink-0" />
-                    <span className="text-sm font-medium truncate">{f.id}</span>
+                    <span className="text-sm font-medium">{f.label}</span>
                   </div>
+                  <div className="flex flex-wrap gap-2">
+                  <Button size="sm" onClick={() => setPrefill(f.id)}><FileText className="h-4 w-4 mr-1" />Prellenar</Button>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => void downloadFile(`${insurerFolder}/${f.file}`, f.file)}
                   >
-                    <Download className="h-4 w-4 mr-1" /> Descargar
+                    <Download className="h-4 w-4 mr-1" /> En blanco
                   </Button>
+                  </div>
                 </div>
               );
             })}
           </CardContent>
         </Card>
       )}
+      <PdfAutofillDialog open={prefill !== null} onClose={() => setPrefill(null)} policyId={selectedPolicyId} formatId={prefill ?? undefined} />
     </div>
   );
 }

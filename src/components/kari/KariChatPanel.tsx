@@ -10,6 +10,8 @@ import { useKariBalance } from "@/hooks/useKariTokens";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import kariAvatar from "@/assets/mili-avatar.png.asset.json";
+import { PdfAutofillDialog } from "@/components/claims/PdfAutofillDialog";
+import { isPdfAutofillRequest } from "@/lib/pdfAutofillIntent";
 
 interface Props {
   open: boolean;
@@ -27,6 +29,7 @@ export function KariChatPanel({ open, onOpenChange }: Props) {
   const { messages, sendMessage, sending, error, newConversation } = useKariChat();
   const { data: balance } = useKariBalance();
   const [input, setInput] = useState("");
+  const [pdfOpen, setPdfOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -36,6 +39,7 @@ export function KariChatPanel({ open, onOpenChange }: Props) {
   const handleSend = (text?: string) => {
     const t = (text ?? input).trim();
     if (!t || sending) return;
+    if (isPdfAutofillRequest(t)) { setPdfOpen(true); setInput(""); return; }
     sendMessage(t);
     setInput("");
   };
@@ -142,6 +146,7 @@ export function KariChatPanel({ open, onOpenChange }: Props) {
         </div>
 
         <div className="border-t p-3 space-y-2">
+          <Button variant="outline" size="sm" className="w-full" onClick={() => setPdfOpen(true)}>Preparar formato de aseguradora</Button>
           {noTokens && messages.length === 0 && (
             <div className="text-xs text-warning-foreground bg-warning/10 border border-warning/30 rounded px-2 py-1.5 text-center">
               Sin tokens. <Link to="/kari/tokens" className="underline" onClick={() => onOpenChange(false)}>Comprar paquete</Link>
@@ -175,6 +180,7 @@ export function KariChatPanel({ open, onOpenChange }: Props) {
           </div>
         </div>
       </SheetContent>
+      <PdfAutofillDialog open={pdfOpen} onClose={() => setPdfOpen(false)} />
     </Sheet>
   );
 }

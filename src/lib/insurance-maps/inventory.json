@@ -1,0 +1,198 @@
+[
+  {
+    "aseguradora": "ALLIANZ",
+    "archivo": "aviso_accidente.pdf",
+    "paginas": 4,
+    "campos_editables": 0,
+    "editable": false
+  },
+  {
+    "aseguradora": "ALLIANZ",
+    "archivo": "carta_remesa.pdf",
+    "paginas": 1,
+    "campos_editables": 33,
+    "editable": true
+  },
+  {
+    "aseguradora": "ALLIANZ",
+    "archivo": "identificacion_cliente.pdf",
+    "paginas": 2,
+    "campos_editables": 5,
+    "editable": true
+  },
+  {
+    "aseguradora": "ALLIANZ",
+    "archivo": "informe_medico.pdf",
+    "paginas": 3,
+    "campos_editables": 0,
+    "editable": false
+  },
+  {
+    "aseguradora": "AXA",
+    "archivo": "informe_medico.pdf",
+    "paginas": 6,
+    "campos_editables": 277,
+    "editable": true
+  },
+  {
+    "aseguradora": "AXA",
+    "archivo": "programacion_servicios.pdf",
+    "paginas": 4,
+    "campos_editables": 128,
+    "editable": true
+  },
+  {
+    "aseguradora": "AXA",
+    "archivo": "reembolso.pdf",
+    "paginas": 4,
+    "campos_editables": 171,
+    "editable": true
+  },
+  {
+    "aseguradora": "BANORTE",
+    "archivo": "informe_medico.pdf",
+    "paginas": 2,
+    "campos_editables": 0,
+    "editable": false
+  },
+  {
+    "aseguradora": "BANORTE",
+    "archivo": "informe_reclamante.PDF",
+    "paginas": 2,
+    "campos_editables": 0,
+    "editable": false
+  },
+  {
+    "aseguradora": "BBVA",
+    "archivo": "informe_medico.pdf",
+    "paginas": 3,
+    "campos_editables": 81,
+    "editable": true
+  },
+  {
+    "aseguradora": "GNP",
+    "archivo": "aviso_accidente.pdf",
+    "paginas": 3,
+    "campos_editables": 234,
+    "editable": true
+  },
+  {
+    "aseguradora": "GNP",
+    "archivo": "informe_medico.pdf",
+    "paginas": 3,
+    "campos_editables": 114,
+    "editable": true
+  },
+  {
+    "aseguradora": "IMSS",
+    "archivo": "solicitud-atencion-medica-generica.pdf",
+    "paginas": 2,
+    "campos_editables": 0,
+    "editable": false
+  },
+  {
+    "aseguradora": "INBURSA",
+    "archivo": "aviso_accidente.pdf",
+    "paginas": 2,
+    "campos_editables": 0,
+    "editable": false
+  },
+  {
+    "aseguradora": "INBURSA",
+    "archivo": "informe_medico.pdf",
+    "paginas": 2,
+    "campos_editables": 0,
+    "editable": false
+  },
+  {
+    "aseguradora": "MAPFRE",
+    "archivo": "informe_medico.pdf",
+    "paginas": 4,
+    "campos_editables": 0,
+    "editable": false
+  },
+  {
+    "aseguradora": "MAPFRE",
+    "archivo": "programacion_de_servicios.pdf",
+    "paginas": 3,
+    "campos_editables": 110,
+    "editable": true
+  },
+  {
+    "aseguradora": "MAPFRE",
+    "archivo": "reembolso.pdf",
+    "paginas": 3,
+    "campos_editables": 122,
+    "editable": true
+  },
+  {
+    "aseguradora": "METLIFE",
+    "archivo": "Informe-medico.pdf",
+    "paginas": 4,
+    "campos_editables": 164,
+    "editable": true
+  },
+  {
+    "aseguradora": "METLIFE",
+    "archivo": "consentimiento-informado-vg-2-142-ver-1 1.pdf",
+    "paginas": 2,
+    "campos_editables": 0,
+    "editable": false
+  },
+  {
+    "aseguradora": "METLIFE",
+    "archivo": "consentimiento_informado.pdf",
+    "paginas": 1,
+    "campos_editables": 0,
+    "editable": false
+  },
+  {
+    "aseguradora": "METLIFE",
+    "archivo": "programacion_de_servicios.pdf",
+    "paginas": 6,
+    "campos_editables": 168,
+    "editable": true
+  },
+  {
+    "aseguradora": "METLIFE",
+    "archivo": "programacion_servicios.pdf",
+    "paginas": 6,
+    "campos_editables": 168,
+    "editable": true
+  },
+  {
+    "aseguradora": "METLIFE",
+    "archivo": "reembolso.pdf",
+    "paginas": 6,
+    "campos_editables": 168,
+    "editable": true
+  },
+  {
+    "aseguradora": "METLIFE",
+    "archivo": "solicitud-de-reclamacion-gastos-medicos-mayores-vg-2-068-ver-12-pdf-editable.pdf",
+    "paginas": 6,
+    "campos_editables": 173,
+    "editable": true
+  },
+  {
+    "aseguradora": "PLAN_SEGURO",
+    "archivo": "informe_medico.pdf",
+    "paginas": 4,
+    "campos_editables": 104,
+    "editable": true
+  },
+  {
+    "aseguradora": "SEGUROS_MONTERREY",
+    "archivo": "aviso_accidente.pdf",
+    "paginas": 2,
+    "campos_editables": 0,
+    "editable": false
+  },
+  {
+    "aseguradora": "SEGUROS_MONTERREY",
+    "archivo": "informe_medico.pdf",
+    "paginas": 4,
+    "campos_editables": 201,
+    "editable": true
+  }
+]

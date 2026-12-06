@@ -15,6 +15,8 @@ import { MiliSuggestions } from "@/components/mili/MiliSuggestions";
 import { MiliActionDialog, type MiliActionResult } from "@/components/mili/MiliActionDialog";
 import miliAvatar from "@/assets/mili-avatar.png.asset.json";
 import { cn } from "@/lib/utils";
+import { PdfAutofillDialog } from "@/components/claims/PdfAutofillDialog";
+import { isPdfAutofillRequest } from "@/lib/pdfAutofillIntent";
 
 type ResultCard = { id: string; after: number; title: string; lines: string[]; to?: string; toLabel?: string };
 
@@ -25,6 +27,7 @@ export default function MiliChat() {
   const { data: balance, isLoading: loadingBalance } = useKariBalance();
   const { data: roleData } = useMiliRoleData(activeRole);
   const [input, setInput] = useState("");
+  const [pdfOpen, setPdfOpen] = useState(false);
   const [cards, setCards] = useState<ResultCard[]>([]);
   const [action, setAction] = useState<MiliActionKey | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -39,7 +42,9 @@ export default function MiliChat() {
 
   const send = (text?: string) => {
     const t = (text ?? input).trim();
-    if (!t || sending || chatBlocked) return;
+    if (!t || sending) return;
+    if (isPdfAutofillRequest(t)) { setPdfOpen(true); setInput(""); return; }
+    if (chatBlocked) return;
     void sendMessage(t, { mode: "mili", active_role: activeRole });
     setInput("");
   };
@@ -49,7 +54,7 @@ export default function MiliChat() {
   useEffect(() => {
     if (!ask || loadingBalance) return;
     navigate(location.pathname, { replace: true, state: null });
-    if (chatBlocked) setInput(ask); else send(ask);
+    if (chatBlocked && !isPdfAutofillRequest(ask)) setInput(ask); else send(ask);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ask, loadingBalance]);
 
@@ -111,6 +116,7 @@ export default function MiliChat() {
         <div className="ml-9 flex flex-wrap gap-2">
           <button type="button" className={chip} onClick={showToday}>¿Qué tengo hoy?</button>
           <button type="button" className={chip} onClick={showPending}>¿Qué tengo pendiente?</button>
+          <Button variant="outline" onClick={() => setPdfOpen(true)}>Preparar formato de aseguradora</Button>
         </div>
         <div className="ml-9"><MiliSuggestions onDone={onActionDone} /></div>
 
@@ -151,6 +157,7 @@ export default function MiliChat() {
       </form>
 
       <MiliActionDialog action={action} onClose={() => setAction(null)} onDone={onActionDone} />
+      <PdfAutofillDialog open={pdfOpen} onClose={() => setPdfOpen(false)} />
     </div>
   );
 }

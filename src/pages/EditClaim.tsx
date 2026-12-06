@@ -22,6 +22,7 @@ import { TRAMITE_TYPES, type TramiteType } from "@/lib/constants";
 import { getFormKey } from "@/components/claims/forms/registry";
 import { generateFilledPDF, downloadPDF, buildOverlayData } from "@/lib/generateFilledPDF";
 import type { FormCoordinatesKey } from "@/lib/formCoordinates";
+import { PdfAutofillDialog } from "@/components/claims/PdfAutofillDialog";
 
 function claimToFormData(claim: any): ClaimFormData {
   const fd = claim.form_data || {};
@@ -96,6 +97,7 @@ export default function EditClaim() {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<ClaimFormData>({ ...defaultFormData });
   const [loaded, setLoaded] = useState(false);
+  const [pdfOpen, setPdfOpen] = useState(false);
 
   const onChange = (updates: Partial<ClaimFormData>) => setForm((f) => ({ ...f, ...updates }));
 
@@ -313,7 +315,7 @@ export default function EditClaim() {
   const handleDownloadOriginalPDF = async () => {
     if (!profile || !selectedPolicy) return;
     const insurer = (selectedPolicy.company || "").toUpperCase();
-    const tramite: TramiteType = isReembolso ? "reembolso" : "prog_cirugia";
+    const tramite = isReembolso ? "reembolso" : "programacion_servicios";
     const formKey = getFormKey(insurer, tramite) as FormCoordinatesKey | null;
     if (!formKey) {
       toast.error(`No hay formato oficial configurado para ${selectedPolicy.company}`);
@@ -321,7 +323,7 @@ export default function EditClaim() {
     }
     try {
       const overlay = buildOverlayData({
-        data: { ...(form as any), ...((claim?.form_data as Record<string, any>) || {}) },
+        data: { ...((claim?.form_data as Record<string, any>) || {}), ...form },
         profile,
         policy: selectedPolicy,
         insurer,
@@ -402,7 +404,7 @@ export default function EditClaim() {
         ) : (
           <div className="flex-1 flex flex-col gap-2">
             <div className="flex gap-2">
-              <Button variant="outline" className="flex-1" onClick={handleDownloadOriginalPDF} disabled={!selectedPolicy}>
+              <Button variant="outline" className="flex-1" onClick={() => setPdfOpen(true)} disabled={!selectedPolicy}>
                 <FileDown className="h-4 w-4 mr-1" /> Formato Oficial
               </Button>
             </div>
@@ -413,6 +415,9 @@ export default function EditClaim() {
           </div>
         )}
       </div>
+      <PdfAutofillDialog open={pdfOpen} onClose={() => setPdfOpen(false)} policyId={selectedPolicy?.id}
+        formatId={isReembolso ? "reembolso" : "programacion_servicios"}
+        data={{ ...((claim.form_data as Record<string, unknown>) || {}), ...form }} />
     </div>
   );
 }

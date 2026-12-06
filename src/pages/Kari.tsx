@@ -5,12 +5,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
-  Sparkles, Send, Plus, ShoppingCart, MessageSquare, AlertTriangle, Loader2, Search, Trash2,
+  Sparkles, Send, Plus, ShoppingCart, MessageSquare, AlertTriangle, Loader2, Search, Trash2, FileDown,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useKariChat, useKariConversations, useDeleteKariConversation } from "@/hooks/useKariChat";
 import { useKariBalance } from "@/hooks/useKariTokens";
 import { LowBalanceBanner } from "@/components/kari/LowBalanceBanner";
+import { PdfAutofillDialog } from "@/components/claims/PdfAutofillDialog";
+import { isPdfAutofillRequest } from "@/lib/pdfAutofillIntent";
 import { cn } from "@/lib/utils";
 import kariAvatar from "@/assets/mili-avatar.png.asset.json";
 import { formatDistanceToNow } from "date-fns";
@@ -32,6 +34,7 @@ export default function Kari() {
   const { data: balance } = useKariBalance();
   const deleteConv = useDeleteKariConversation();
   const [input, setInput] = useState("");
+  const [pdfOpen, setPdfOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [pendingDelete, setPendingDelete] = useState<{ id: string; title: string } | null>(null);
 
@@ -47,6 +50,7 @@ export default function Kari() {
   const handleSend = (text?: string) => {
     const t = (text ?? input).trim();
     if (!t || sending) return;
+    if (isPdfAutofillRequest(t)) { setPdfOpen(true); setInput(""); return; }
     sendMessage(t);
     setInput("");
   };
@@ -80,6 +84,8 @@ export default function Kari() {
       </div>
 
       <LowBalanceBanner monthlyLimit={monthlyLimit} />
+      <Button variant="outline" onClick={() => setPdfOpen(true)}><FileDown className="mr-2 h-4 w-4" />Preparar formato de aseguradora</Button>
+      <PdfAutofillDialog open={pdfOpen} onClose={() => setPdfOpen(false)} />
 
       <div className="grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)] gap-4">
         <Card className="h-fit min-w-0">

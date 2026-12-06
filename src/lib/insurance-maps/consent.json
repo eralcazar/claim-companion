@@ -1,0 +1,196 @@
+{
+  "titulo": "Consentimiento informado MetLife (1 página, NO editable: escribir encima con las coordenadas)",
+  "archivo_origen": "METLIFE/consentimiento_informado.pdf",
+  "pagina_ancho_pt": 612,
+  "pagina_alto_pt": 792,
+  "campos_de_encabezado": [
+    {
+      "etiqueta": "Referencia / número de póliza",
+      "pagina": 1,
+      "x_pt": 377.8,
+      "y_top_pt": 127.4,
+      "ancho_pt": 66.6,
+      "alto_pt": 7.4,
+      "tipo_pregunta": "Texto corto"
+    },
+    {
+      "etiqueta": "Contratante",
+      "pagina": 1,
+      "x_pt": 493.8,
+      "y_top_pt": 127.4,
+      "ancho_pt": 82.1,
+      "alto_pt": 7.4,
+      "tipo_pregunta": "Texto corto"
+    },
+    {
+      "etiqueta": "Folio (DCN del trámite) y/o siniestro – parte 1",
+      "pagina": 1,
+      "x_pt": 510.2,
+      "y_top_pt": 155.0,
+      "ancho_pt": 57.6,
+      "alto_pt": 7.4,
+      "tipo_pregunta": "Texto corto"
+    },
+    {
+      "etiqueta": "Folio (DCN del trámite) y/o siniestro – parte 2",
+      "pagina": 1,
+      "x_pt": 36.0,
+      "y_top_pt": 164.3,
+      "ancho_pt": 149.0,
+      "alto_pt": 7.4,
+      "tipo_pregunta": "Texto corto"
+    }
+  ],
+  "preguntas": [
+    {
+      "numero": 1,
+      "tipo_pregunta": "Sí / No (si marca NO, debe especificar)",
+      "texto": "La selección de la institución hospitalaria, laboratorio o sanatorio dependió y/o fue elegida solo por mí, como titular o beneficiario de la póliza de GMM.",
+      "opciones": [
+        {
+          "valor": "Sí",
+          "marca": {
+            "pagina": 1,
+            "x_pt": 90.0,
+            "y_top_pt": 200.8,
+            "ancho_pt": 9.6,
+            "alto_pt": 16.3
+          }
+        },
+        {
+          "valor": "No",
+          "marca": {
+            "pagina": 1,
+            "x_pt": 90.0,
+            "y_top_pt": 216.5,
+            "ancho_pt": 9.6,
+            "alto_pt": 16.3
+          }
+        }
+      ],
+      "linea_favor_de_especificar": {
+        "pagina": 1,
+        "x_pt": 182.4,
+        "y_top_pt": 244.0,
+        "ancho_pt": 364.6,
+        "alto_pt": 7.4
+      }
+    },
+    {
+      "numero": 2,
+      "tipo_pregunta": "Sí / No (si marca NO, debe especificar)",
+      "texto": "La selección del (de los) médicos que me brindaron atención médica o quirúrgica dependió y/o fue elegida solo por mí, como titular o beneficiario de la póliza de GMM.",
+      "opciones": [
+        {
+          "valor": "Sí",
+          "marca": {
+            "pagina": 1,
+            "x_pt": 90.0,
+            "y_top_pt": 282.6,
+            "ancho_pt": 9.6,
+            "alto_pt": 16.3
+          }
+        },
+        {
+          "valor": "No",
+          "marca": {
+            "pagina": 1,
+            "x_pt": 90.0,
+            "y_top_pt": 298.4,
+            "ancho_pt": 9.6,
+            "alto_pt": 16.3
+          }
+        }
+      ],
+      "linea_favor_de_especificar": {
+        "pagina": 1,
+        "x_pt": 182.4,
+        "y_top_pt": 325.7,
+        "ancho_pt": 364.6,
+        "alto_pt": 7.4
+      }
+    },
+    {
+      "numero": 3,
+      "tipo_pregunta": "Sí / No (si marca NO, debe especificar)",
+      "texto": "Con relación al ingreso del trámite, se me brindó asesoría o ayuda de algún tipo por parte del hospital, médico, broker, agente, gestor u otro medio.",
+      "opciones": [
+        {
+          "valor": "Sí",
+          "marca": {
+            "pagina": 1,
+            "x_pt": 90.0,
+            "y_top_pt": 364.4,
+            "ancho_pt": 9.6,
+            "alto_pt": 16.3
+          }
+        },
+        {
+          "valor": "No",
+          "marca": {
+            "pagina": 1,
+            "x_pt": 90.0,
+            "y_top_pt": 380.1,
+            "ancho_pt": 9.6,
+            "alto_pt": 16.3
+          }
+        }
+      ],
+      "linea_favor_de_especificar": {
+        "pagina": 1,
+        "x_pt": 182.4,
+        "y_top_pt": 407.6,
+        "ancho_pt": 364.6,
+        "alto_pt": 7.4
+      }
+    },
+    {
+      "numero": 4,
+      "tipo_pregunta": "Sí / No (si marca NO, debe especificar)",
+      "texto": "Con relación al pago del deducible y coaseguro, recibí algún descuento, condonación o reducción por parte del hospital, médico, broker, agente, gestor u otro medio.",
+      "opciones": [
+        {
+          "valor": "Sí",
+          "marca": {
+            "pagina": 1,
+            "x_pt": 90.0,
+            "y_top_pt": 445.5,
+            "ancho_pt": 9.6,
+            "alto_pt": 16.3
+          }
+        },
+        {
+          "valor": "No",
+          "marca": {
+            "pagina": 1,
+            "x_pt": 90.0,
+            "y_top_pt": 461.3,
+            "ancho_pt": 9.6,
+            "alto_pt": 16.3
+          }
+        }
+      ],
+      "linea_favor_de_especificar": {
+        "pagina": 1,
+        "x_pt": 182.4,
+        "y_top_pt": 488.7,
+        "ancho_pt": 364.6,
+        "alto_pt": 7.4
+      }
+    }
+  ],
+  "bloque_declaracion": {
+    "tipo_pregunta": "Declaración (leer; no se llena)",
+    "nota": "Declaro bajo protesta de decir verdad que la información y documentación es verídica."
+  },
+  "firma": {
+    "etiqueta": "Firma a puño y letra de quien realizó el llenado (nombre, fecha y firma)",
+    "pagina": 1,
+    "x_pt": 148.1,
+    "y_top_pt": 677.8,
+    "ancho_pt": 315.8,
+    "alto_pt": 7.4,
+    "tipo_pregunta": "Firma (a mano)"
+  },
+  "nota_coordenadas": "Posiciones tomadas del texto del PDF (pdftotext -bbox). Verificar con una vista previa antes de usar."
+}

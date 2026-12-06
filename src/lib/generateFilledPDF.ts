@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { fillPDF, drawImages, type ImageOverlay } from "./pdfFiller";
 import { formCoordinates, type FormCoordinatesKey } from "./formCoordinates";
+import { fillMappedPdf } from "./insuranceAutofill";
 
 const CHECK = "X";
 
@@ -15,7 +16,8 @@ export async function getPDFFromStorage(path: string): Promise<ArrayBuffer> {
 
 export async function generateFilledPDF(
   formKey: FormCoordinatesKey,
-  formData: Record<string, string>
+  formData: Record<string, string>,
+  overrides: Record<string, string> = {}
 ): Promise<Uint8Array> {
   const config = formCoordinates[formKey] as {
     storagePath: string;
@@ -25,7 +27,9 @@ export async function generateFilledPDF(
     page3Fields?: any[];
     signatures?: Array<{ key: string; page: number; x: number; y: number; width: number; height: number }>;
   };
+  if (!config) throw new Error("Este formato aún no tiene un mapa de llenado disponible.");
   const pdfBytes = await getPDFFromStorage(config.storagePath);
+  const mapped = await fillMappedPdf(pdfBytes, config.storagePath, formData, overrides);
   const allFields = [
     ...config.fields,
     ...(config.page1Fields || []),
@@ -36,7 +40,7 @@ export async function generateFilledPDF(
     ...field,
     value: formData[field.key] ?? "",
   }));
-  const withText = await fillPDF(pdfBytes, fieldsWithValues);
+  const withText = mapped ?? await fillPDF(pdfBytes, fieldsWithValues);
   // Estampar firmas (imágenes) si el formato las define y hay dataURL en overlay.
   const sigs = config.signatures || [];
   const images: ImageOverlay[] = sigs
@@ -59,8 +63,10 @@ export function downloadPDF(pdfBytes: Uint8Array, filename: string) {
   const a = document.createElement("a");
   a.href = url;
   a.download = filename;
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
 // ============================================================
@@ -100,12 +106,12 @@ function explodeRFC(rfc: string) {
 
 function explodeDateDMY(d?: string, prefix = "fecha_nac") {
   if (!d) return {};
-  const dt = new Date(d);
-  if (isNaN(dt.getTime())) return {};
+  const parts = /^(\d{4})-(\d{2})-(\d{2})/.exec(d);
+  if (!parts) return {};
   return {
-    [`${prefix}_dia`]: pad2(dt.getDate()),
-    [`${prefix}_mes`]: pad2(dt.getMonth() + 1),
-    [`${prefix}_año`]: String(dt.getFullYear()),
+    [`${prefix}_dia`]: parts[3],
+    [`${prefix}_mes`]: parts[2],
+    [`${prefix}_año`]: parts[1],
   };
 }
 
@@ -122,18 +128,63 @@ export function buildOverlayData(ctx: OverlayContext): Record<string, string> {
   const out: Record<string, string> = {};
   const set = (k: string, v: any) => { out[k] = v == null ? "" : String(v); };
 
+  // Reviewed native-PDF mappings. Never infer the titular from a different affected patient.
+  const titular = data.patient_is_titular === true ? profile : {};
+  set("titular_apellido_paterno", policy.titular_paternal_surname || titular.paternal_surname);
+  set("titular_apellido_materno", policy.titular_maternal_surname || titular.maternal_surname);
+  set("titular_nombres", policy.titular_first_name || titular.first_name);
+  set("titular_pais_nacimiento", policy.titular_birth_country || titular.birth_country);
+  set("titular_estado_nacimiento", policy.titular_birth_state || titular.birth_state);
+  set("titular_nacionalidad", policy.titular_nationality || titular.nationality);
+  set("titular_ocupacion", policy.titular_occupation || titular.occupation);
+  const titularRfc = policy.titular_rfc || titular.rfc || "";
+  set("titular_rfc_base", titularRfc.slice(0, -3));
+  set("titular_rfc_homoclave", titularRfc.slice(-3));
+  set("titular_curp", policy.titular_curp || titular.curp);
+  set("pais_nacimiento", data.patient_birth_country || profile.birth_country);
+  set("estado_nacimiento", data.patient_birth_state || profile.birth_state);
+  set("pais", profile.country);
+  set("lugar_solicitud", [profile.municipality, profile.state].filter(Boolean).join(", "));
+  const email = String(data.email || profile.email || "").split("@");
+  set("correo_usuario", email[0]); set("correo_dominio", email[1]);
+  const contactEmail = String(policy.titular_email || titular.email || "").split("@");
+  set("titular_correo_usuario", contactEmail[0]); set("titular_correo_dominio", contactEmail[1]);
+  for (const [target, policyKey, profileKey] of [
+    ["titular_calle", "titular_street", "street"], ["titular_num_ext", "titular_ext_number", "street_number"],
+    ["titular_num_int", "titular_int_number", "interior_number"], ["titular_cp", "titular_postal_code", "postal_code"],
+    ["titular_colonia", "titular_neighborhood", "neighborhood"], ["titular_municipio", "titular_municipality", "municipality"],
+    ["titular_ciudad", "titular_city", "city"], ["titular_estado", "titular_state", "state"],
+    ["titular_pais", "titular_country", "country"], ["titular_celular", "titular_cell_phone", "phone"],
+  ]) set(target, policy[policyKey] || titular[profileKey]);
+  set("titular_prefijo", policy.titular_intl_prefix); set("titular_fijo", policy.titular_landline);
+  set("check_colectiva", policy.policy_type === "colectiva" ? CHECK : "");
+  set("check_individual", policy.policy_type === "individual" ? CHECK : "");
+  set("codigo_cie", data.codigo_cie || data.cie10_code);
+  Object.assign(out, explodeDateDMY(data.symptom_start_date, "sintomas"),
+    explodeDateDMY(data.first_attention_date, "atencion"),
+    explodeDateDMY(data.fecha_diagnostico, "diagnostico_fecha"), explodeDateDMY(data.fecha_inicio_trat, "tratamiento_fecha"));
+  set("notas_solicitud", data.notes);
+  set("check_transferencia", data.payment_method === "transferencia" ? CHECK : "");
+  set("check_cheque", data.payment_method === "cheque" ? CHECK : "");
+  const invoices: any[] = Array.isArray(data.invoices) ? data.invoices : [];
+  invoices.slice(0, 18).forEach((invoice, i) => {
+    set(`factura${i + 1}_numero`, invoice.number || invoice.invoice_number);
+    set(`factura${i + 1}_importe`, fmtNum(invoice.amount));
+    set(`factura${i + 1}_concepto`, ({ hospital: "H", honorarios: "M", farmacia: "F", otros: "O" } as Record<string, string>)[invoice.concept] || "");
+  });
+
   // Identificación común
   set("numero_poliza", data.policy_number || policy.policy_number);
-  set("numero_certificado", data.numero_certificado || policy.numero_certificado);
-  set("nombre_contratante", policy.contractor_name || profile.full_name);
+  set("numero_certificado", data.patient_certificate_number || data.numero_certificado || policy.numero_certificado || profile.certificate_number);
+  set("nombre_contratante", policy.contractor_name || (data.patient_is_titular === true ? profile.full_name : ""));
   // Si no hay full_name, concatenar manualmente para que aparezca en form C
-  if (!out["nombre_contratante"]) {
+  if (!out["nombre_contratante"] && data.patient_is_titular === true) {
     const parts = [profile.paternal_surname, profile.maternal_surname, profile.first_name].filter(Boolean);
     if (parts.length) set("nombre_contratante", parts.join(" "));
   }
-  set("apellido_paterno", data.paternal_surname || profile.paternal_surname);
-  set("apellido_materno", data.maternal_surname || profile.maternal_surname);
-  set("nombres", data.first_name || profile.first_name);
+  set("apellido_paterno", data.patient_paternal_surname || data.paternal_surname || profile.paternal_surname);
+  set("apellido_materno", data.patient_maternal_surname || data.maternal_surname || profile.maternal_surname);
+  set("nombres", data.patient_first_name || data.first_name || profile.first_name);
   set("nacionalidad", data.nationality || profile.nationality);
   set("ocupacion", data.occupation || profile.occupation);
   set("giro_negocio", data.giro_negocio || profile.giro_negocio);
@@ -186,7 +237,7 @@ export function buildOverlayData(ctx: OverlayContext): Record<string, string> {
   set("fecha_dia", pad2(today.getDate()));
   set("fecha_mes", pad2(today.getMonth() + 1));
   set("fecha_año", String(today.getFullYear()));
-  Object.assign(out, explodeDateDMY(data.date_of_birth || profile.date_of_birth, "fecha_nac"));
+  Object.assign(out, explodeDateDMY(data.patient_dob || data.date_of_birth || profile.date_of_birth, "fecha_nac"));
 
   // Edad
   set("edad", calcAge(data.date_of_birth || profile.date_of_birth));
@@ -215,7 +266,7 @@ export function buildOverlayData(ctx: OverlayContext): Record<string, string> {
   set("peso", data.peso);
   set("altura", data.altura);
   set("exploracion_fisica", data.exploracion_fisica);
-  set("estudios_realizados", data.estudios_realizados);
+  set("estudios_realizados", data.estudios_realizados || data.lab_studies);
   set("tratamiento", data.tratamiento || data.treatment);
   set("fecha_inicio_trat", data.fecha_inicio_trat);
   set("fecha_inicio_complic", data.fecha_complicaciones);
@@ -262,7 +313,8 @@ export function buildOverlayData(ctx: OverlayContext): Record<string, string> {
     set(`gasto${idx}_monto`, fmtNum(amount));
   });
   set("total_gastos", fmtNum(totalGastos));
-  set("total_reclamado", fmtNum(totalGastos || data.total_cost));
+  const invoiceTotal = invoices.reduce((sum, invoice) => sum + (parseFloat(invoice.amount) || 0), 0);
+  set("total_reclamado", fmtNum(totalGastos || invoiceTotal || data.total_cost));
 
   // Tipo solicitud / facturas (form C)
   const fact: string[] = Array.isArray(data.facturas) ? data.facturas : [];
@@ -284,7 +336,7 @@ export function buildOverlayData(ctx: OverlayContext): Record<string, string> {
   set("check_inicial", tipoRecl === "inicial" || data.is_initial_claim === true ? CHECK : "");
   set("check_complementaria", tipoRecl === "complementaria" || data.is_initial_claim === false ? CHECK : "");
   set("numero_siniestro", data.siniestro_num || data.prior_claim_number);
-  set("desc_accidente", data.desc_accidente || data.accidente_descripcion);
+  set("desc_accidente", data.desc_accidente || data.accidente_descripcion || data.accident_description);
 
   // Beneficiario
   const ben = (data.ben_tipo || "").toString().toLowerCase();
@@ -297,13 +349,14 @@ export function buildOverlayData(ctx: OverlayContext): Record<string, string> {
 
   // Banco / pago
   set("clabe", data.clabe || profile.clabe);
-  set("banco", data.bank || data.banco || profile.banco);
+  set("banco", data.bank_name || data.bank || data.banco || profile.banco);
   set("titular_cuenta", data.account_owner || data.titular_cuenta || profile.titular_cuenta || out["nombre_contratante"]);
 
   // Nombre completo (para formatos que lo requieren en una sola línea)
   const nombreCompleto = [profile.first_name, profile.paternal_surname, profile.maternal_surname]
     .filter(Boolean).join(" ").trim() || profile.full_name || "";
-  set("nombre_completo", data.nombre_completo || nombreCompleto);
+  const affectedName = [data.patient_first_name, data.patient_paternal_surname, data.patient_maternal_surname].filter(Boolean).join(" ");
+  set("nombre_completo", data.nombre_completo || affectedName || nombreCompleto);
 
   // Fecha programada / de servicio (formatos D/E MetLife)
   set("fecha_programacion", data.fecha_programada || data.fecha_solicitada || data.fecha_programacion || "");
@@ -333,7 +386,7 @@ export function buildOverlayData(ctx: OverlayContext): Record<string, string> {
 
   // Banorte: informe del reclamante
   set("nombre_reclamante", data.reclamante_nombre);
-  set("parentesco", data.parentesco);
+  set("parentesco", data.patient_relationship || data.parentesco || profile.relationship_to_titular);
   set("telefono", data.telefono || profile.telefono_celular || profile.phone);
   set("desc_siniestro", data.descripcion_siniestro);
 
