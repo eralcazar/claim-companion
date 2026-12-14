@@ -244,6 +244,14 @@ export const formCoordinates = {
   // ══════════════════════════════════════════
   // METLIFE — REEMBOLSO
   // ══════════════════════════════════════════
+  METLIFE_reembolso_v12: {
+    storagePath: "METLIFE/solicitud-de-reclamacion-gastos-medicos-mayores-vg-2-068-ver-12-pdf-editable.pdf",
+    fields: [],
+  },
+  METLIFE_programacion_servicios_v12: {
+    storagePath: "METLIFE/solicitud-de-reclamacion-gastos-medicos-mayores-vg-2-068-ver-12-pdf-editable.pdf",
+    fields: [],
+  },
   METLIFE_reembolso: {
     storagePath: "METLIFE/reembolso.pdf",
     fields: [

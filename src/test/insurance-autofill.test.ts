@@ -4,6 +4,9 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
 import { buildOverlayData } from "@/lib/generateFilledPDF";
 import { fillMappedPdf, getMappedFields, mapPdfValues, mappedValue } from "@/lib/insuranceAutofill";
 import { isPdfAutofillRequest } from "@/lib/pdfAutofillIntent";
+import { getAvailableFormats, getFormKey } from "@/components/claims/forms/registry";
+import { formCoordinates } from "@/lib/formCoordinates";
+import { METLIFE_V12_PATH, getBlankFormatoAssetUrl } from "@/lib/formatosStorage";
 
 const ctx = { insurer: "METLIFE", tramite: "reembolso", profile: {
   first_name: "Ana", paternal_surname: "Prueba", maternal_surname: "Ficticia", curp: "CURP-PRUEBA",
@@ -11,6 +14,25 @@ const ctx = { insurer: "METLIFE", tramite: "reembolso", profile: {
 }, policy: { policy_number: "PRUEBA-ML-001", titular_first_name: "Titular distinto" }, data: {} };
 
 describe("autollenado oficial con datos explícitos", () => {
+  it("ofrece versión 12 en ambos trámites sin sustituir los formatos anteriores", () => {
+    const formats = getAvailableFormats("MetLife");
+    for (const id of ["reembolso_v12", "programacion_servicios_v12"]) {
+      expect(formats.some((f) => f.id === id)).toBe(true);
+      const key = getFormKey("MetLife", id) as keyof typeof formCoordinates;
+      expect(formCoordinates[key].storagePath).toBe(METLIFE_V12_PATH);
+    }
+    expect(formCoordinates.METLIFE_reembolso.storagePath).toBe("METLIFE/reembolso.pdf");
+    expect(getBlankFormatoAssetUrl(METLIFE_V12_PATH)).toContain("solicitud-metlife-v12.pdf");
+    expect(getBlankFormatoAssetUrl("METLIFE/reembolso.pdf")).toBeNull();
+  });
+  it("mapea CURP, estado y titular en versión 12 sin inferir declaraciones PEP", () => {
+    const values = mapPdfValues(METLIFE_V12_PATH, buildOverlayData({ ...ctx, profile: { ...ctx.profile, birth_state: "Jalisco" } }));
+    expect(values.CURP2).toBe("CURP-PRUEBA");
+    expect(values["Estado de nacimiento"]).toBe("Jalisco");
+    expect(values.Nombres).toBe("Titular distinto");
+    expect(values.NOEXPUESTA).toBe("");
+    expect(getMappedFields(METLIFE_V12_PATH)).toHaveLength(173);
+  });
   it("mapea número de póliza y fecha de nacimiento por partes sin desplazar el día", () => {
     const values = mapPdfValues("METLIFE/reembolso.pdf", buildOverlayData(ctx));
     expect(values["Póliza"]).toBe("PRUEBA-ML-001");

@@ -1,5 +1,7 @@
 # Project rules
 
+- Bundled insurer PDF assets must be blank sanitized templates, with field values, defaults and non-widget annotations removed; uploaded patient-filled originals must never be published as assets.
+
 - Official PDF autofill shares one browser engine across Requests, Formats and MILI; use explicit field associations, leave ambiguous mappings blank, and require review before download. Read-only exports use caller-scoped reads; assistant writes still require the server action function.
 
 - Policy insurer choices use the existing insurer catalog query and active catalog names; preserve historical names on edit so a catalog change cannot silently replace an insurer.

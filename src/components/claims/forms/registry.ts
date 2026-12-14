@@ -8,6 +8,7 @@ import { formF } from "./definitions/formF-identificacion-allianz";
 import { formG } from "./definitions/formG-carta-marsh";
 import { formH } from "./definitions/formH-informe-reclamante";
 import { supabase } from "@/integrations/supabase/client";
+import { getBlankFormatoAssetUrl, METLIFE_V12_PATH } from "@/lib/formatosStorage";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Catálogo de FORMATOS REALES por aseguradora.
@@ -53,6 +54,8 @@ const insurerFormats: Record<string, InsurerFormat[]> = {
     { id: "informe_medico",         label: "Informe Médico",          file: "informe_medico.pdf" },
   ],
   METLIFE: [
+    { id: "reembolso_v12", label: "Solicitud de reembolso · versión 12", file: METLIFE_V12_PATH.split("/")[1] },
+    { id: "programacion_servicios_v12", label: "Solicitud de programación · versión 12", file: METLIFE_V12_PATH.split("/")[1] },
     { id: "reembolso",              label: "Reembolso",               file: "reembolso.pdf" },
     { id: "informe_medico",         label: "Informe Médico",          file: "informe_medico.pdf" },
     { id: "programacion_servicios", label: "Programación de Servicios", file: "programacion_servicios.pdf" },
@@ -101,6 +104,8 @@ const definitionMatrix: Record<string, Record<string, string>> = {
     informe_medico: "A",
   },
   METLIFE: {
+    reembolso_v12: "C",
+    programacion_servicios_v12: "D",
     reembolso: "C",
     informe_medico: "A",
     programacion_servicios: "D",
@@ -173,6 +178,8 @@ export function getFormatPublicUrl(insurer: string, formatId: string): string | 
   const fmt = (insurerFormats[ins] || []).find((f) => f.id === formatId);
   if (!fmt) return null;
   const path = `${ins}/${fmt.file}`;
+  const blankAsset = getBlankFormatoAssetUrl(path);
+  if (blankAsset) return blankAsset;
   const { data } = supabase.storage.from("formatos").getPublicUrl(path);
   return data.publicUrl;
 }
@@ -185,6 +192,11 @@ export async function checkFormatExists(insurer: string, formatId: string): Prom
   const ins = normalizeInsurer(insurer);
   const fmt = (insurerFormats[ins] || []).find((f) => f.id === formatId);
   if (!fmt) return false;
+  const blankAsset = getBlankFormatoAssetUrl(`${ins}/${fmt.file}`);
+  if (blankAsset) {
+    const response = await fetch(blankAsset, { method: "HEAD" });
+    return response.ok;
+  }
   // Almacén privado: un enlace temporal solo se genera si el archivo existe y la persona puede leerlo.
   const { data, error } = await supabase.storage.from("formatos").createSignedUrl(`${ins}/${fmt.file}`, 60);
   return !error && !!data?.signedUrl;

@@ -2,10 +2,17 @@ import { supabase } from "@/integrations/supabase/client";
 import { fillPDF, drawImages, type ImageOverlay } from "./pdfFiller";
 import { formCoordinates, type FormCoordinatesKey } from "./formCoordinates";
 import { fillMappedPdf } from "./insuranceAutofill";
+import { getBlankFormatoAssetUrl } from "./formatosStorage";
 
 const CHECK = "X";
 
 export async function getPDFFromStorage(path: string): Promise<ArrayBuffer> {
+  const blankAsset = getBlankFormatoAssetUrl(path);
+  if (blankAsset) {
+    const response = await fetch(blankAsset);
+    if (!response.ok) throw new Error("No se pudo descargar la plantilla MetLife versión 12. Intenta nuevamente.");
+    return response.arrayBuffer();
+  }
   // El almacén de formatos es privado: se descarga con la sesión de la persona.
   const { data, error } = await supabase.storage.from("formatos").download(path);
   if (error || !data) {
